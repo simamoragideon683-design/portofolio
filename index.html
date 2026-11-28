@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gideon Morris Simamora | Independent Security Researcher</title>
+  <meta name="description" content="Portofolio resmi Gideon Morris Simamora — Mahasiswa Universitas Samudera, Independent Security Researcher, Bug Hunter, CTF Player." />
+  <meta property="og:title" content="Gideon Morris Simamora — Sakuga Security &amp; Dev Portfolio" />
+  <meta property="og:description" content="Breaking Limits. Building Solutions. Securing the Digital World." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Cpath d='M12 46 L52 16 L44 34 L54 34 L16 52 L24 34 Z' fill='%2300f0ff'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakuga: {
+              bg: '#07090f',
+              panel: '#0f1422',
+              card: '#131a2e',
+              cyan: '#00f0ff',
+              crimson: '#ff2a5f',
+              gold: '#ffd700',
+              purple: '#a855f7'
+            }
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            comic: '5px 5px 0px #000000',
+            'comic-cyan': '5px 5px 0px #00f0ff',
+            'comic-crimson': '5px 5px 0px #ff2a5f',
+            'comic-gold': '5px 5px 0px #ffd700'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #07090f;
+      --cyan: #00f0ff;
+      --crimson: #ff2a5f;
+      --gold: #ffd700;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255, 42, 95, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .halftone-bg {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1.2px, transparent 1.2px);
+      background-size: 12px 12px;
+    }
+
+    .comic-card {
+      border: 2px solid #1e293b;
+      box-shadow: 5px 5px 0px #000000;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .comic-card:hover {
+      transform: translate(-3px, -3px);
+      border-color: var(--cyan);
+      box-shadow: 7px 7px 0px var(--cyan);
+    }
+
+    .btn-sakuga {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #000;
+      box-shadow: 4px 4px 0px #000;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-sakuga::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -130%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: rotate(25deg);
+      transition: left 0.45s ease;
+      pointer-events: none;
+    }
+    .btn-sakuga:hover::after {
+      left: 160%;
+    }
+    .btn-sakuga:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--cyan);
+    }
+    .btn-sakuga:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000;
+    }
+
+    @keyframes spinAura {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.04); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .anime-aura-ring {
+      animation: spinAura 14s linear infinite;
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-avatar {
+      animation: floatAvatar 4.5s ease-in-out infinite;
+    }
+
+    .glitch-title:hover {
+      text-shadow: 2px 0 var(--crimson), -2px 0 var(--cyan);
+    }
+
+    @keyframes impactFlashAnim {
+      0% { opacity: 0.65; filter: invert(1) contrast(170%); }
+      50% { opacity: 0.25; filter: invert(0) contrast(140%); }
+      100% { opacity: 0; }
+    }
+    .impact-flash-active {
+      animation: impactFlashAnim 0.22s ease-out forwards;
+    }
+
+    @keyframes onomaPop {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(-14deg); opacity: 0; }
+      35% { transform: translate(-50%, -85%) scale(1.16) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(0.95) rotate(-4deg); opacity: 0; }
+    }
+    .onoma-popup {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      animation: onomaPop 0.68s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+      white-space: nowrap;
+    }
+
+    body.reduce-motion .anime-aura-ring,
+    body.reduce-motion .float-avatar {
+      animation: none !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 6px;
+      border: 2px solid #07090f;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sakuga-cyan selection:text-black">
+
+  <!-- Global Full-Screen Sakuga VFX Canvas Overlay -->
+  <canvas id="global-sakuga-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[9990]"></canvas>
+  <div id="impact-flash-overlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-[9989]"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[9995] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Floating Sakuga VFX Mode HUD (Bottom Left) -->
+  <div id="sakuga-hud" class="fixed bottom-4 left-4 z-40 bg-sakuga-panel/95 backdrop-blur-md border-2 border-slate-700 rounded-2xl p-2.5 shadow-comic flex items-center gap-2">
+    <span class="font-pixel text-[9px] text-sakuga-cyan px-1.5">VFX:</span>
+    <select id="vfx-mode-select" aria-label="Sakuga VFX Click Mode" class="bg-sakuga-bg text-xs font-mono text-white border border-slate-700 rounded-lg px-2 py-1 focus:outline-none focus:border-sakuga-cyan cursor-pointer">
+      <option value="auto">AUTO (Context)</option>
+      <option value="slash">ENERGY SLASH</option>
+      <option value="raikiri">RAIKIRI LIGHTNING</option>
+      <option value="yutapon">YUTAPON CUBES</option>
+      <option value="starburst">IMPACT BURST</option>
+    </select>
+  </div>
+
+  <!-- 1. CINEMATIC OPENING SLASH LOADER -->
+  <div id="cinematic-loader" class="fixed inset-0 z-[9999] bg-sakuga-bg flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+    <div class="relative w-24 h-24 mb-6 flex items-center justify-center">
+      <div class="absolute inset-0 rounded-2xl border-4 border-sakuga-cyan rotate-45 animate-ping opacity-30"></div>
+      <div class="w-20 h-20 rounded-2xl bg-sakuga-panel border-2 border-sakuga-cyan shadow-comic-cyan flex items-center justify-center">
+        <span class="font-pixel text-lg text-sakuga-cyan">GMS</span>
+      </div>
+    </div>
+    <p class="font-pixel text-xs sm:text-sm text-white tracking-widest mb-2 text-center">GIDEON MORRIS SIMAMORA</p>
+    <p id="loader-status" class="font-mono text-xs text-sakuga-cyan mb-4">INITIALIZING SAKUGA-SEC PORTFOLIO...</p>
+    <div class="w-64 sm:w-80 h-3 bg-slate-900 border-2 border-slate-700 rounded-full overflow-hidden mb-5">
+      <div id="loader-bar" class="h-full bg-gradient-to-r from-sakuga-cyan via-sakuga-gold to-sakuga-crimson w-0 transition-all duration-150"></div>
+    </div>
+    <button id="skip-loader-btn" type="button" class="font-mono text-xs text-slate-400 hover:text-sakuga-gold underline cursor-pointer">
+      [SKIP INTRO &gt;&gt;]
+    </button>
+  </div>
+
+  <!-- 2. STICKY RESPONSIVE NAVBAR -->
+  <header class="sticky top-0 z-50 bg-sakuga-bg/90 backdrop-blur-md border-b-2 border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Personal Branding Logo GMS -->
+      <a href="#home" data-vfx="slash" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sakuga-cyan to-sakuga-purple p-0.5 shadow-comic">
+          <div class="w-full h-full bg-sakuga-bg rounded-[10px] flex items-center justify-center font-pixel text-[10px] text-sakuga-cyan group-hover:text-sakuga-gold transition-colors">
+            GMS
+          </div>
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-extrabold text-base tracking-tight text-white block leading-none">GIDEON.SEC</span>
+          <span class="font-pixel text-[8px] text-sakuga-cyan">UNSAM // PORTFOLIO</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav id="desktop-nav" class="hidden xl:flex items-center gap-1">
+        <a href="#home" data-nav="home" data-vfx="slash" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-sakuga-cyan bg-sakuga-panel transition">Home</a>
+        <a href="#about" data-nav="about" data-vfx="slash" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">About Me</a>
+        <a href="#skills" data-nav="skills" data-vfx="slash" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">Skills &amp; Tools</a>
+        <a href="#achievements" data-nav="achievements" data-vfx="starburst" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">Achievements</a>
+        <a href="#writeups" data-nav="writeups" data-vfx="raikiri" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">CTF Write-ups</a>
+        <a href="#projects" data-nav="projects" data-vfx="yutapon" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">Projects</a>
+        <a href="#terminal" data-nav="terminal" data-vfx="raikiri" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">Terminal</a>
+        <a href="#contact" data-nav="contact" data-vfx="starburst" class="nav-link px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sakuga-cyan transition">Contact</a>
+      </nav>
+
+      <!-- Utility Controls: Lang ID/EN, SFX Toggle (Default Off), Reduced Motion, Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle-btn" type="button" data-vfx="slash" class="px-2.5 py-1.5 rounded-xl bg-sakuga-panel border border-slate-700 hover:border-sakuga-cyan font-mono text-xs font-bold text-sakuga-cyan cursor-pointer" title="Switch Language ID / EN">
+          ID
+        </button>
+        <button id="sfx-toggle-btn" type="button" data-vfx="raikiri" class="px-2.5 py-1.5 rounded-xl bg-sakuga-panel border border-slate-700 hover:border-sakuga-gold font-mono text-xs font-bold text-slate-400 cursor-pointer" title="Toggle Web Audio SFX (Default Off)">
+          SFX: OFF
+        </button>
+        <button id="motion-toggle-btn" type="button" data-vfx="slash" class="px-2.5 py-1.5 rounded-xl bg-sakuga-panel border border-slate-700 hover:border-sakuga-crimson font-mono text-xs font-bold text-slate-200 cursor-pointer" title="Reduced Motion Toggle">
+          FX: ON
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-xl bg-sakuga-panel border border-slate-700 text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-sakuga-panel border-b-2 border-slate-800 px-4 py-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <a href="#home" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">About Me</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Skills &amp; Tools</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Achievements</a>
+        <a href="#writeups" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">CTF Write-ups</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Projects</a>
+        <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Terminal</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl bg-sakuga-bg text-xs font-bold text-slate-200 hover:text-sakuga-cyan">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION -->
+    <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Column: Identity, Typing Roles, CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sakuga-panel border-2 border-emerald-500/60 shadow-comic">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span id="hero-status-badge" class="font-mono text-xs font-bold text-emerald-300 tracking-wide">AVAILABLE FOR COLLABORATION</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="glitch-title font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white">
+                Gideon Morris <span class="text-transparent bg-clip-text bg-gradient-to-r from-sakuga-cyan via-sakuga-gold to-sakuga-crimson">Simamora</span>
+              </h1>
+              <p class="font-pixel text-[11px] sm:text-xs text-sakuga-gold tracking-wide">
+                UNIVERSITAS SAMUDERA // SECURITY RESEARCHER
+              </p>
+            </div>
+
+            <!-- Dynamic Typing Animation -->
+            <div class="min-h-[3.2rem] sm:min-h-[2.6rem] flex items-center bg-sakuga-panel/90 border-l-4 border-sakuga-cyan px-4 py-2.5 rounded-r-2xl">
+              <span class="font-mono text-sakuga-cyan mr-2 font-bold">&gt;_</span>
+              <span id="typing-role-text" class="font-display font-bold text-lg sm:text-xl text-white">Hai, saya seorang Mahasiswa.</span>
+              <span class="inline-block w-2.5 h-5 bg-sakuga-crimson ml-1.5 animate-pulse"></span>
+            </div>
+
+            <p id="hero-summary-text" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl"></p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#projects" data-vfx="yutapon" class="btn-sakuga px-5 py-3 rounded-2xl bg-sakuga-cyan text-black font-display font-extrabold text-sm flex items-center gap-2">
+                <span>Explore Projects</span>
+                <span>&rarr;</span>
+              </a>
+              <button id="download-cv-hero-btn" type="button" data-vfx="starburst" class="btn-sakuga px-5 py-3 rounded-2xl bg-sakuga-gold text-black font-display font-extrabold text-sm flex items-center gap-2 cursor-pointer">
+                <span>Download CV</span>
+              </button>
+              <a href="#contact" data-vfx="slash" class="btn-sakuga px-5 py-3 rounded-2xl bg-sakuga-panel text-white border-slate-600 font-display font-bold text-sm hover:border-sakuga-crimson">
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            <!-- Social Links Row -->
+            <div id="hero-social-links" class="flex flex-wrap items-center gap-3 pt-2"></div>
+          </div>
+
+          <!-- Right Column: Original profile photo + optional anime card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-72 h-96 sm:w-80 sm:h-[26.5rem] flex items-center justify-center">
+              <!-- Rotating Anime Aura Rings -->
+              <div class="anime-aura-ring absolute -inset-2 rounded-[2.5rem] border-4 border-dashed border-sakuga-cyan/45"></div>
+              <div class="anime-aura-ring absolute inset-2 rounded-[2.2rem] border-2 border-sakuga-crimson/55" style="animation-direction: reverse;"></div>
+              <div class="absolute inset-4 rounded-3xl bg-gradient-to-tr from-sakuga-cyan/25 via-sakuga-purple/25 to-sakuga-crimson/25 blur-2xl"></div>
+
+              <!-- Pixel Corner Badges -->
+              <div class="absolute -top-2 -left-2 z-20 px-2.5 py-1 rounded-xl bg-sakuga-crimson border-2 border-black shadow-comic font-pixel text-[9px] text-white">
+                LV.99 SEC
+              </div>
+
+              <!-- Frame Mode Toggle (Profile Photo / Anime Illustration) -->
+              <button id="avatar-frame-toggle" type="button" data-vfx="starburst" class="absolute -top-2 -right-2 z-20 px-2.5 py-1 rounded-xl bg-sakuga-gold border-2 border-black shadow-comic font-pixel text-[8px] text-black cursor-pointer" title="Switch Avatar Mode: Profile Photo / Anime Card">
+                MODE: PHOTO
+              </button>
+
+              <div class="absolute -bottom-2 -right-2 z-20 px-2.5 py-1 rounded-xl bg-sakuga-cyan border-2 border-black shadow-comic font-pixel text-[9px] text-black">
+                UNSAM // ID
+              </div>
+
+              <!-- Portrait Card Frame -->
+              <div id="hero-avatar-box" class="relative z-10 w-64 h-[22rem] sm:w-72 sm:h-96 rounded-3xl bg-gradient-to-b from-sakuga-panel via-sakuga-card to-sakuga-bg border-2 border-sakuga-cyan/80 shadow-comic-cyan overflow-hidden flex items-end justify-center">
+                <!-- Optional anime-style illustration -->
+                <div id="hero-anime-svg-wrap" class="hidden float-avatar w-full h-full flex items-end justify-center p-2">
+                  <svg viewBox="0 0 320 400" class="w-full h-full" role="img" aria-label="Ilustrasi Gideon Morris Simamora — Almamater Universitas Samudera">
+                    <defs>
+                      <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0f172a"/>
+                        <stop offset="50%" stop-color="#1e1b4b"/>
+                        <stop offset="100%" stop-color="#090d16"/>
+                      </linearGradient>
+                      <linearGradient id="almamaterBlue" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2563eb"/>
+                        <stop offset="60%" stop-color="#1d4ed8"/>
+                        <stop offset="100%" stop-color="#1e3a8a"/>
+                      </linearGradient>
+                      <linearGradient id="cyberVisor" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#00f0ff"/>
+                        <stop offset="100%" stop-color="#a855f7"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="400" rx="20" fill="url(#bgGlow)"/>
+                    <!-- Anime Speed Lines & HUD Circle -->
+                    <circle cx="160" cy="145" r="95" fill="none" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="8 6"/>
+                    <circle cx="160" cy="145" r="76" fill="none" stroke="#ffd700" stroke-opacity="0.35" stroke-width="1.5"/>
+                    <!-- Shoulders & Almamater Biru Universitas Samudera -->
+                    <path d="M52 395 C56 305, 92 268, 160 268 C228 268, 264 305, 268 395 Z" fill="url(#almamaterBlue)" stroke="#0f172a" stroke-width="3"/>
+                    <!-- White Inner Shirt & Tie -->
+                    <polygon points="135,268 185,268 160,348" fill="#f8fafc"/>
+                    <polygon points="154,274 166,274 164,335 160,343 156,335" fill="#0f172a"/>
+                    <!-- Blazer Lapels -->
+                    <polygon points="118,272 142,272 160,355 128,332" fill="#1e40af" stroke="#0f172a" stroke-width="2"/>
+                    <polygon points="202,272 178,272 160,355 192,332" fill="#1e40af" stroke="#0f172a" stroke-width="2"/>
+                    <!-- Emblem Universitas Samudera on Left Chest -->
+                    <circle cx="206" cy="316" r="15" fill="#065f46" stroke="#ffd700" stroke-width="2.5"/>
+                    <polygon points="206,306 214,316 206,326 198,316" fill="#34d399"/>
+                    <!-- Neck -->
+                    <rect x="142" y="226" width="36" height="48" rx="14" fill="#eab38f"/>
+                    <!-- Head -->
+                    <path d="M108 148 C108 98, 212 98, 212 148 C212 198, 192 232, 160 232 C128 232, 108 198, 108 148 Z" fill="#f1c29b" stroke="#1e293b" stroke-width="2.5"/>
+                    <!-- Stylized Anime Hair -->
+                    <path d="M104 148 C100 94, 134 72, 164 74 C196 76, 222 98, 216 148 C208 122, 192 114, 174 120 C162 108, 142 110, 126 122 C116 126, 110 136, 104 148 Z" fill="#0f172a"/>
+                    <path d="M126 96 L142 74 L154 92 L172 72 L182 94" fill="#0f172a"/>
+                    <!-- Eyes & Cyber Glasses -->
+                    <rect x="122" y="144" width="32" height="16" rx="5" fill="#07090f" stroke="url(#cyberVisor)" stroke-width="2.5"/>
+                    <rect x="166" y="144" width="32" height="16" rx="5" fill="#07090f" stroke="url(#cyberVisor)" stroke-width="2.5"/>
+                    <line x1="154" y1="151" x2="166" y2="151" stroke="#00f0ff" stroke-width="2.5"/>
+                    <circle cx="138" cy="152" r="3.5" fill="#00f0ff"/>
+                    <circle cx="182" cy="152" r="3.5" fill="#00f0ff"/>
+                    <!-- Confident Smile -->
+                    <path d="M146 196 Q160 206 174 196" fill="none" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Floating Terminal & Shield Badges -->
+                    <rect x="24" y="54" width="64" height="24" rx="7" fill="#07090f" stroke="#00f0ff" stroke-width="1.8"/>
+                    <text x="56" y="70" fill="#00f0ff" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">&lt;SEC/&gt;</text>
+                    <rect x="232" y="72" width="66" height="24" rx="7" fill="#07090f" stroke="#ff2a5f" stroke-width="1.8"/>
+                    <text x="265" y="88" fill="#ff2a5f" font-family="monospace" font-size="10" font-weight="bold" text-anchor="middle">CTF // 01</text>
+                  </svg>
+                </div>
+
+                <!-- Original local profile photo -->
+                <img
+                  id="hero-avatar-img"
+                  src="assets/images/gideon-avatar.jpg"
+                  alt="Gideon Morris Simamora — Universitas Samudera"
+                  class="w-full h-full object-cover"
+                  style="object-position: center 68%;"
+                />
+
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-3 text-left pointer-events-none">
+                  <p class="font-pixel text-[8px] text-sakuga-cyan">GIDEON MORRIS S.</p>
+                  <p class="font-mono text-[10px] text-slate-200">Universitas Samudera</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUTO-CALCULATED ACHIEVEMENT STATISTICS BAR -->
+        <div class="mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="comic-card bg-sakuga-panel rounded-2xl p-4 text-center">
+            <p class="font-pixel text-[9px] text-sakuga-gold mb-2">HALL OF FAME</p>
+            <p id="stat-hof" class="font-display font-extrabold text-3xl text-white">0</p>
+          </div>
+          <div class="comic-card bg-sakuga-panel rounded-2xl p-4 text-center">
+            <p class="font-pixel text-[9px] text-sakuga-cyan mb-2">APPRECIATION</p>
+            <p id="stat-cert-app" class="font-display font-extrabold text-3xl text-white">0</p>
+          </div>
+          <div class="comic-card bg-sakuga-panel rounded-2xl p-4 text-center">
+            <p class="font-pixel text-[9px] text-sakuga-purple mb-2">WORKSHOP &amp; TRN</p>
+            <p id="stat-cert-trn" class="font-display font-extrabold text-3xl text-white">0</p>
+          </div>
+          <div class="comic-card bg-sakuga-panel rounded-2xl p-4 text-center">
+            <p class="font-pixel text-[9px] text-sakuga-crimson mb-2">CTF WRITE-UPS</p>
+            <p id="stat-writeups" class="font-display font-extrabold text-3xl text-white">0</p>
+          </div>
+          <div class="comic-card bg-sakuga-panel rounded-2xl p-4 text-center col-span-2 sm:col-span-1">
+            <p class="font-pixel text-[9px] text-emerald-400 mb-2">PROJECTS</p>
+            <p id="stat-projects" class="font-display font-extrabold text-3xl text-white">0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT ME & RPG CHARACTER BIODATA + CAREER TIMELINE -->
+    <section id="about" class="py-20 border-t-2 border-slate-800/80 halftone-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-pixel text-[10px] text-sakuga-cyan block mb-2">// RPG CHARACTER PROFILE</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">About Me &amp; Biodata</h2>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 rounded-xl bg-sakuga-panel border border-slate-700 text-sakuga-gold">CLASS: SECURITY RESEARCHER // BUILDER</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: RPG Character Biodata Card -->
+          <div class="lg:col-span-5 comic-card bg-sakuga-panel rounded-3xl p-6 space-y-5">
+            <div class="flex items-center gap-4 border-b border-slate-800 pb-4">
+              <div class="w-16 h-16 rounded-2xl bg-sakuga-bg border-2 border-sakuga-cyan flex items-center justify-center font-pixel text-xs text-sakuga-cyan shrink-0">
+                GMS
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-lg text-white">Gideon Morris Simamora</h3>
+                <p class="font-mono text-xs text-sakuga-cyan">Universitas Samudera — Teknik Informatika</p>
+              </div>
+            </div>
+
+            <dl id="biodata-list" class="space-y-2.5 text-sm"></dl>
+
+            <div class="pt-2 border-t border-slate-800">
+              <p class="font-pixel text-[9px] text-sakuga-gold mb-2">INTERESTS &amp; SPECIALIZATION</p>
+              <div id="interests-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Right: Bio Narrative, Career Goal & Interactive Timeline -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="comic-card bg-sakuga-panel rounded-3xl p-6 sm:p-8 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-extrabold text-xl text-white">Mission &amp; Overview</h3>
+                <span class="font-pixel text-[9px] px-2.5 py-1 rounded-lg bg-sakuga-purple/20 border border-sakuga-purple text-sakuga-purple">UNSAM // ID</span>
+              </div>
+              <p id="about-bio-text" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+              <div class="p-4 rounded-2xl bg-sakuga-bg border-l-4 border-sakuga-gold">
+                <p class="font-pixel text-[9px] text-sakuga-gold mb-1">CAREER OBJECTIVE</p>
+                <p id="about-goal-text" class="text-xs sm:text-sm text-slate-300"></p>
+              </div>
+            </div>
+
+            <!-- Career & Academic Timeline -->
+            <div class="comic-card bg-sakuga-panel rounded-3xl p-6 sm:p-8">
+              <h3 class="font-display font-extrabold text-xl text-white mb-6">Career &amp; Academic Timeline</h3>
+              <div id="timeline-container" class="relative border-l-2 border-sakuga-cyan/50 ml-3 space-y-6"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6. ACHIEVEMENTS: VERIFIED HALL OF FAME & DUAL-CATEGORY CERTIFICATE GALLERY -->
+    <section id="achievements" class="py-20 border-t-2 border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Hall of Fame Subsection (Verified Entry Only) -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="font-pixel text-[10px] text-sakuga-gold block mb-2">// VERIFIED HALL OF FAME RECOGNITION</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Hall of Fame</h2>
+            </div>
+            <span class="font-mono text-xs text-slate-400">Tercantum Resmi Atas Nama Gideon Morris Simamora</span>
+          </div>
+          <div id="hof-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Dual-Category Certificate Gallery -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="font-pixel text-[10px] text-sakuga-cyan block mb-2">// CREDENTIALS &amp; APPRECIATION</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Certificate Gallery</h2>
+            </div>
+
+            <!-- Two Main Certificate Tabs -->
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-cert-tab="appreciation" data-vfx="starburst" class="cert-tab-btn btn-sakuga px-4 py-2 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs cursor-pointer">
+                A. Certificate of Appreciation (3)
+              </button>
+              <button type="button" data-cert-tab="training" data-vfx="slash" class="cert-tab-btn btn-sakuga px-4 py-2 rounded-xl bg-sakuga-panel text-slate-200 font-display font-bold text-xs cursor-pointer">
+                B. Training &amp; Workshop (2)
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Subcategory Filter -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-6">
+            <input
+              id="cert-search-input"
+              type="search"
+              placeholder="Cari sertifikat, penerbit (Humbang Hasundutan, Kota Bekasi, APTIKOM, Merdeka Siber)..."
+              class="flex-1 bg-sakuga-panel border-2 border-slate-700 focus:border-sakuga-cyan rounded-2xl px-4 py-2.5 text-sm text-white focus:outline-none"
+            />
+            <select id="cert-subcat-select" aria-label="Filter Subkategori Sertifikat" class="bg-sakuga-panel border-2 border-slate-700 focus:border-sakuga-cyan rounded-2xl px-4 py-2.5 text-sm text-white focus:outline-none cursor-pointer">
+              <option value="ALL">Semua Subkategori</option>
+            </select>
+          </div>
+
+          <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROJECT SHOWCASE & INTERACTIVE PROJECT PREVIEW -->
+    <section id="projects" class="py-20 border-t-2 border-slate-800/80 halftone-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-pixel text-[10px] text-sakuga-cyan block mb-2">// UI/UX, VIBE CODING &amp; ENGINEERING LAB</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Interactive Project Showcase</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="project-method-filter" aria-label="Filter Metode Pembuatan Proyek" class="bg-sakuga-panel border-2 border-slate-700 focus:border-sakuga-gold rounded-xl px-3 py-1.5 font-mono text-xs text-sakuga-gold focus:outline-none cursor-pointer">
+              <option value="ALL">Semua Metode (Mandiri &amp; Vibe Coding)</option>
+              <option value="Mandiri">Karya Mandiri</option>
+              <option value="Vibe Coding">Vibe Coding (AI-Assisted)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Categorized Project Filter Pills -->
+        <div id="project-category-pills" class="flex flex-wrap gap-2 mb-8"></div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 8. CTF WRITE-UPS DOCUMENTATION HUB -->
+    <section id="writeups" class="py-20 border-t-2 border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-pixel text-[10px] text-sakuga-crimson block mb-2">// CAPTURE THE FLAG ARCHIVE</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">CTF Write-ups</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input
+              id="wu-search-input"
+              type="search"
+              placeholder="Cari challenge / tools..."
+              class="bg-sakuga-panel border-2 border-slate-700 focus:border-sakuga-crimson rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+            />
+            <select id="wu-sort-select" aria-label="Urutkan Write-up" class="bg-sakuga-panel border-2 border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none cursor-pointer">
+              <option value="newest">Terbaru</option>
+              <option value="points">Points Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="wu-category-pills" class="flex flex-wrap gap-2 mb-8"></div>
+
+        <!-- Write-ups Grid -->
+        <div id="wu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 9. SKILLS & TOOLS INTERACTIVE TECHNOLOGY GRID -->
+    <section id="skills" class="py-20 border-t-2 border-slate-800/80 halftone-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-pixel text-[10px] text-sakuga-purple block mb-2">// ARSENAL &amp; TECH STACK</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Skills &amp; Tools</h2>
+          </div>
+          <p class="text-xs font-mono text-slate-400">Pemrograman, Keamanan Siber &amp; Desain</p>
+        </div>
+
+        <div id="skills-category-pills" class="flex flex-wrap gap-2 mb-8"></div>
+        <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE FRONTEND-ONLY HACKER TERMINAL -->
+    <section id="terminal" class="py-20 border-t-2 border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="font-pixel text-[10px] text-emerald-400 block mb-2">// INTERACTIVE CLI SIMULATION</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">GideonSec Terminal</h2>
+        </div>
+
+        <div class="comic-card bg-[#05070c] rounded-3xl overflow-hidden border-2 border-slate-700">
+          <!-- Terminal Title Bar -->
+          <div class="bg-sakuga-panel px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-sakuga-crimson"></span>
+              <span class="w-3 h-3 rounded-full bg-sakuga-gold"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-xs text-slate-400 ml-2">gideon@unsam-sec:~ (frontend-sandbox)</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-cmd="help" class="term-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-sakuga-cyan hover:text-black font-mono text-[11px] text-slate-300 cursor-pointer">help</button>
+              <button type="button" data-cmd="halloffame" class="term-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-sakuga-cyan hover:text-black font-mono text-[11px] text-slate-300 cursor-pointer">halloffame</button>
+              <button type="button" data-cmd="certificates" class="term-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-sakuga-cyan hover:text-black font-mono text-[11px] text-slate-300 cursor-pointer">certificates</button>
+              <button type="button" data-cmd="projects" class="term-quick-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-sakuga-cyan hover:text-black font-mono text-[11px] text-slate-300 cursor-pointer">projects</button>
+              <button type="button" data-cmd="sakuga" class="term-quick-btn px-2 py-0.5 rounded bg-sakuga-crimson/30 border border-sakuga-crimson font-mono text-[11px] text-sakuga-gold cursor-pointer">sakuga</button>
+            </div>
+          </div>
+
+          <!-- Terminal Output Area -->
+          <div id="terminal-output" class="p-5 h-80 overflow-y-auto font-mono text-xs sm:text-sm space-y-2 text-slate-200"></div>
+
+          <!-- Terminal Input Form -->
+          <form id="terminal-form" class="border-t border-slate-800 px-4 py-3 flex items-center gap-2 bg-sakuga-bg">
+            <span class="font-mono text-xs sm:text-sm text-sakuga-cyan font-bold">gideon@unsam:~$</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Ketik 'help', 'whoami', 'halloffame', 'certificates', 'projects', 'sakuga'..."
+              class="flex-1 bg-transparent font-mono text-xs sm:text-sm text-white focus:outline-none"
+            />
+            <button type="submit" data-vfx="raikiri" class="px-3 py-1 rounded-lg bg-sakuga-cyan text-black font-mono text-xs font-bold cursor-pointer">RUN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t-2 border-slate-800/80 halftone-bg">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="comic-card bg-gradient-to-br from-sakuga-panel via-sakuga-card to-sakuga-bg rounded-3xl p-8 sm:p-12 text-center space-y-6">
+          <span class="font-pixel text-[10px] text-sakuga-gold">// ESTABLISH CONNECTION</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white">Mari Berkolaborasi</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+            Terbuka untuk kolaborasi riset keamanan siber, responsible disclosure, tim kompetisi CTF, desain UI/UX, maupun pengembangan perangkat lunak dan aplikasi cerdas.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4 pt-2">
+            <button id="copy-email-btn" type="button" data-vfx="starburst" class="btn-sakuga px-6 py-3.5 rounded-2xl bg-sakuga-cyan text-black font-display font-extrabold text-sm cursor-pointer">
+              Copy Email Address
+            </button>
+            <button id="download-cv-contact-btn" type="button" data-vfx="slash" class="btn-sakuga px-6 py-3.5 rounded-2xl bg-sakuga-gold text-black font-display font-extrabold text-sm cursor-pointer">
+              Preview &amp; Download CV
+            </button>
+          </div>
+
+          <div id="contact-social-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer class="border-t-2 border-slate-800 bg-sakuga-panel py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left space-y-1">
+        <p class="font-display font-extrabold text-lg text-white">Gideon Morris Simamora</p>
+        <p class="font-mono text-xs text-sakuga-cyan">Breaking Limits. Building Solutions. Securing the Digital World.</p>
+        <p class="text-xs text-slate-500">&copy; <span id="footer-year"></span> Gideon Morris Simamora — Universitas Samudera. All rights reserved.</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="#home" data-vfx="slash" class="btn-sakuga px-4 py-2 rounded-xl bg-sakuga-bg text-xs font-mono font-bold text-sakuga-gold">
+          &uarr; Back to Top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIVERSAL HIGH-RESOLUTION DETAIL & INTERACTIVE PREVIEW MODAL -->
+  <div id="universal-modal" class="fixed inset-0 z-[9980] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div id="modal-dialog" class="relative w-full max-w-5xl max-h-[92vh] bg-sakuga-panel border-2 border-sakuga-cyan rounded-3xl shadow-comic-cyan flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-sakuga-bg border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="modal-badge" class="font-pixel text-[9px] text-sakuga-cyan block">PREVIEW</span>
+          <h3 id="modal-title" class="font-display font-extrabold text-lg sm:text-xl text-white">Detail</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-zoom-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sakuga-cyan hover:text-black font-mono text-xs text-white cursor-pointer">Zoom 125%</button>
+          <button id="modal-prev-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-mono text-xs text-white cursor-pointer">&larr; Prev</button>
+          <button id="modal-next-btn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-mono text-xs text-white cursor-pointer">Next &rarr;</button>
+          <button id="modal-fullscreen-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-sakuga-gold hover:text-black font-mono text-xs text-white cursor-pointer">Fullscreen</button>
+          <button id="modal-close-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sakuga-crimson text-white font-mono text-xs font-bold cursor-pointer">ESC / X</button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-200"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================================
+       1. CENTRALIZED CONTENT MANAGEMENT (PORTFOLIO_DATA)
+       ========================================================================= */
+    const PORTFOLIO_DATA = {
+      profile: {
+        fullName: "Gideon Morris Simamora",
+        alias: "GMS // sakuga-sec",
+        roleBadge: "AVAILABLE FOR COLLABORATION",
+        location: "Langsa, Aceh, Indonesia",
+        university: "Universitas Samudera",
+        program: "S1 Teknik Informatika",
+        status: "Mahasiswa Aktif & Independent Security Researcher",
+        email: "gideon.simamora@example.com",
+        cvUrl: "assets/cv/CV_Gideon_Morris_Simamora.pdf",
+        avatarUrl: "assets/images/gideon-avatar.jpg",
+        typingRoles: {
+          id: [
+            "Hai, saya seorang Mahasiswa.",
+            "Hai, saya seorang Independent Security Researcher.",
+            "Hai, saya seorang Bug Hunter.",
+            "Hai, saya seorang CTF Player."
+          ],
+          en: [
+            "Hi, I am a University Student.",
+            "Hi, I am an Independent Security Researcher.",
+            "Hi, I am a Bug Hunter.",
+            "Hi, I am a CTF Player."
+          ]
+        },
+        heroSummary: {
+          id: "Mahasiswa Universitas Samudera, Independent Security Researcher, Bug Hunter, CTF Player.",
+          en: "Universitas Samudera student, Independent Security Researcher, Bug Hunter, CTF Player."
+        },
+        aboutBio: {
+          id: "Saya adalah mahasiswa Universitas Samudera yang berfokus pada keamanan siber ofensif & defensif, penelitian kerentanan aplikasi web (Responsible Disclosure), kompetisi Capture The Flag (CTF), perancangan UI/UX, serta pengembangan sistem cerdas dan aplikasi berbasis AI.",
+          en: "I am a student at Universitas Samudera focused on offensive & defensive cybersecurity, web vulnerability research (Responsible Disclosure), Capture The Flag (CTF) competitions, UI/UX design, and intelligent AI-driven software engineering."
+        },
+        careerGoal: {
+          id: "Menjadi Application Security Engineer & Security Researcher yang berkontribusi mengamankan infrastruktur digital berskala global sekaligus membangun solusi teknologi berdampak.",
+          en: "To become an Application Security Engineer & Security Researcher securing global digital infrastructure while engineering impactful software solutions."
+        },
+        interests: [
+          "Web Application Security & Bug Bounty",
+          "Capture The Flag (Web, Forensics, OSINT, Crypto)",
+          "UI/UX Prototyping & Design Systems",
+          "Intelligent Systems & Vibe Coding",
+          "Computer Networking & Packet Analysis"
+        ],
+        socials: [
+          { name: "GitHub", handle: "@gideonmorris", url: "https://github.com", color: "border-slate-600 text-white" },
+          { name: "LinkedIn", handle: "Gideon Morris Simamora", url: "https://linkedin.com", color: "border-sakuga-cyan text-sakuga-cyan" },
+          { name: "CSIRT Sumedang HoF", handle: "Verified Researcher", url: "https://csirt.sumedangkab.go.id/hall-of-fame", color: "border-sakuga-gold text-sakuga-gold" },
+          { name: "Instagram", handle: "@gideonms.sec", url: "https://instagram.com", color: "border-sakuga-crimson text-sakuga-crimson" }
+        ]
+      },
+
+      timeline: [
+        {
+          year: "2023",
+          tag: "ACADEMIC ORIGIN",
+          title: { id: "Memulai Studi di Universitas Samudera", en: "Started Studies at Universitas Samudera" },
+          desc: { id: "Mempelajari algoritma, struktur data, pemrograman C/C++, arsitektur komputer, dan dasar jaringan komputer di Universitas Samudera.", en: "Studied algorithms, data structures, C/C++ programming, computer architecture, and networking fundamentals at Universitas Samudera." }
+        },
+        {
+          year: "2024 - 2025",
+          tag: "SECURITY & UI/UX",
+          title: { id: "Eksplorasi Cybersecurity, CTF & Desain Produk", en: "Cybersecurity, CTF & Product Design Exploration" },
+          desc: { id: "Mendalami OWASP Top 10, analisis jaringan Wireshark, perancangan UI/UX aplikasi mobile (HabitKu), serta aktif menulis dokumentasi CTF Write-ups.", en: "Dived into OWASP Top 10, Wireshark network analysis, mobile UI/UX design (HabitKu), and publishing CTF Write-ups." }
+        },
+        {
+          year: "2026",
+          tag: "BUG HUNTER & FINALIST",
+          title: { id: "Hall of Fame CSIRT Sumedang, Sertifikat Apresiasi & AI Builder", en: "CSIRT Sumedang HoF, Appreciation Certificates & AI Builder" },
+          desc: { id: "Tercantum resmi di Hall of Fame CSIRT Kab. Sumedang, meraih Sertifikat Apresiasi dari Diskominfo Kab. Humbang Hasundutan & Diskominfostandi Kota Bekasi, Finalis NCS APTIKOMFEST 2026, serta meluncurkan Brandify AI.", en: "Listed on CSIRT Sumedang Hall of Fame, earned Appreciation Certificates from Diskominfo Humbang Hasundutan & Diskominfostandi Kota Bekasi, Finalist at APTIKOMFEST 2026 NCS, and launched Brandify AI." }
+        }
+      ],
+
+      /* VERIFIED HALL OF FAME ENTRIES ONLY */
+      hallOfFame: [
+        {
+          id: "hof-csirt-sumedang",
+          orgName: "CSIRT Pemerintah Kabupaten Sumedang",
+          logoText: "CSIRT-SMD",
+          appreciationType: "Official Hall of Fame — Responsible Disclosure",
+          year: "2026",
+          contribution: "Tercantum secara resmi atas nama Gideon Morris Simamora pada halaman Hall of Fame CSIRT Kabupaten Sumedang atas temuan serta pelaporan kerentanan keamanan sistem informasi secara bertanggung jawab.",
+          hofUrl: "https://csirt.sumedangkab.go.id/hall-of-fame"
+        }
+      ],
+
+      /* DUAL-CATEGORY CERTIFICATES (3 APPRECIATION + 2 TRAINING & WORKSHOP) */
+      certificates: [
+        /* A. CERTIFICATE OF APPRECIATION */
+        {
+          id: "cert-app-humbahas",
+          group: "appreciation",
+          subCategory: "Bug Hunting & Responsible Disclosure",
+          title: "Sertifikat Apresiasi Kerentanan Sistem — Pemerintah Kabupaten Humbang Hasundutan",
+          issuer: "Dinas Komunikasi dan Informatika Kab. Humbang Hasundutan (BSSN)",
+          officialName: "ADRIANUS T.H MAHULAE, S.Pd., M.Pd (NIP. 198303212006041004)",
+          date: "04 November 2026",
+          location: "Doloksanggul",
+          credentialId: "TTE Kadis Kominfo Kab. Humbang Hasundutan",
+          citationText: "Atas kontribusinya dalam menemukan dan melaporkan kerentanan sistem atau aplikasi milik Pemerintah Kabupaten Humbang Hasundutan.",
+          pdfUrl: "assets/certificates/humbang-hasundutan.pdf",
+          accent: "#ffd700",
+          sealLabel: "BSSN // DISKOMINFO HUMBAHAS"
+        },
+        {
+          id: "cert-app-bekasi",
+          group: "appreciation",
+          subCategory: "Bug Hunting & Responsible Disclosure",
+          title: "Sertifikat Apresiasi Kerentanan Website — Pemerintah Kota Bekasi",
+          issuer: "Dinas Komunikasi, Informatika, Statistik dan Persandian Kota Bekasi (BSrE - BSSN)",
+          officialName: "EKA CHORID IVO VAUZI, S.T., M.T. (Pembina)",
+          date: "10 November 2026",
+          location: "Bekasi",
+          credentialId: "500.12.10/7351/DISKOMINFOSTANDI.SANTIK",
+          citationText: "Atas peran dan kontribusinya dalam menemukan celah kerentanan pada website yang dikelola Pemerintah Kota Bekasi dan melakukan koordinasi dengan Diskominfostandi Kota Bekasi.",
+          pdfUrl: "assets/certificates/kota-bekasi-7351.pdf",
+          accent: "#00f0ff",
+          sealLabel: "BSrE BSSN // KOTA BEKASI"
+        },
+        {
+          id: "cert-app-aptikom",
+          group: "appreciation",
+          subCategory: "Kompetisi Cybersecurity (NCS)",
+          title: "Sertifikat Penghargaan Finalis Nusantara Cyber Security (NCS) — APTIKOMFEST 2026",
+          issuer: "Asosiasi Pendidikan Tinggi Informatika dan Komputer (APTIKOM)",
+          officialName: "Prof. Dr.rer.nat. Achmad Benny Mutiara (Ketua Umum APTIKOM)",
+          date: "05 Oktober 2026",
+          location: "Jakarta",
+          credentialId: "APTIKOMFEST 2026 — FINALIS NCS",
+          citationText: "Sebagai FINALIS dalam Cabang Lomba Nusantara Cyber Security (NCS) pada rangkaian kegiatan APTIKOMFEST 2026 yang diselenggarakan pada tanggal 1 September hingga 4 Oktober 2026.",
+          pdfUrl: "assets/certificates/aptikomfest-ncs-2026.pdf",
+          accent: "#ff2a5f",
+          sealLabel: "APTIKOMFEST 2026 // FINALIST"
+        },
+
+        /* B. TRAINING & WORKSHOP */
+        {
+          id: "cert-trn-ms1002",
+          group: "training",
+          subCategory: "Sharing Session & Workshop",
+          title: "How to Build Offensive Security Tools",
+          issuer: "Merdeka Siber — Cyber Security & Penetration Testing",
+          officialName: "Sanjaya Muhamad Faishal (Speaker) & Coordinator of Merdeka Siber",
+          date: "11 Oktober 2026",
+          location: "Online Technical Session",
+          credentialId: "MS-WBNR1002-2026-037",
+          citationText: "For Being The Participant In Sharing Session: HOW TO BUILD OFFENSIVE SECURITY TOOLS — Cyber Security & Penetration Testing.",
+          pdfUrl: "assets/certificates/MS-WBNR1002-2026-037.pdf",
+          accent: "#a855f7",
+          sealLabel: "MERDEKA SIBER // WORKSHOP"
+        },
+        {
+          id: "cert-trn-ms1001",
+          group: "training",
+          subCategory: "Webinar & Bug Bounty",
+          title: "Mastering High-Impact Web Bugs: Access Control & App-Dos",
+          issuer: "Merdeka Siber — Bug Bounty Hunter Series",
+          officialName: "Artha Suratinoyo (Bug Bounty Hunter) & Coordinator of Merdeka Siber",
+          date: "04 Oktober 2026",
+          location: "Online Technical Webinar",
+          credentialId: "MS-WBNR1001-2026-079",
+          citationText: "For Being The Participant In Sharing Session Webinar: Mastering High-Impact Web Bugs Access Control & App-Dos.",
+          pdfUrl: "assets/certificates/MS-WBNR1001-2026-079.pdf",
+          accent: "#38bdf8",
+          sealLabel: "MERDEKA SIBER // WEBINAR"
+        }
+      ],
+
+      projects: [
+        /* 1. HABITKU (FIGMA UI/UX PROTOTYPE) */
+        {
+          id: "proj-habitku-figma",
+          title: "HabitKu — Mobile Habit Tracker & Productivity App",
+          category: "UI/UX Design",
+          filterGroup: "UI/UX Design",
+          previewType: "figma",
+          year: "2026",
+          status: "Interactive Prototype",
+          devMethod: "Mandiri",
+          devMethodLabel: "Mandiri (Human-Crafted UI/UX Design)",
+          tech: ["Figma", "UI/UX Design", "Mobile Prototyping", "Design System", "User Flow"],
+          bannerAccent: "#ff2a5f",
+          bannerCode: "UI/UX // FIGMA PROTOTYPE",
+          description: "Perancangan antarmuka pengguna (UI) dan pengalaman pengguna (UX) aplikasi mobile HabitKu untuk membangun konsistensi kebiasaan harian, dilengkapi alur onboarding, pelacakan progres harian, streak tracker, dan prototipe interaktif skala penuh di Figma.",
+          contribution: "Merancang riset kebutuhan pengguna, wireframe, design system komponen mobile, micro-interactions, dan clickable prototype di Figma.",
+          demoUrl: "https://www.figma.com/proto/sTqnWxln5iWBdPrXwZp8Yk/HabitKu?node-id=227-6757&scaling=scale-down&content-scaling=fixed&starting-point-node-id=227%3A6757&page-id=0%3A1&show-proto-sidebar=0",
+          embedUrl: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FsTqnWxln5iWBdPrXwZp8Yk%2FHabitKu%3Fnode-id%3D227-6757%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D227%253A6757%26page-id%3D0%253A1%26show-proto-sidebar%3D0"
+        },
+
+        /* 2. BRANDIFY AI (VIBE CODING LIVE WEB APP) */
+        {
+          id: "proj-brandify-ai",
+          title: "Brandify AI — AI Brand Name & Identity Generator",
+          category: "Vibe Coding",
+          filterGroup: "Vibe Coding",
+          previewType: "website",
+          year: "2026",
+          status: "Live Production",
+          devMethod: "Vibe Coding",
+          devMethodLabel: "Vibe Coding (AI-Assisted Web App)",
+          tech: ["Web Development", "Tailwind CSS", "AI Prompting", "Vercel", "Vibe Coding"],
+          bannerAccent: "#ffd700",
+          bannerCode: "VIBE CODING // LIVE WEB",
+          description: "Aplikasi web berbasis kecerdasan buatan untuk menghasilkan ide nama merek (brand naming), identitas visual, serta konsep branding secara instan menggunakan alur pengembangan Vibe Coding yang di-deploy aktif di Vercel.",
+          contribution: "Mengarahkan arsitektur produk melalui iterative AI prompting, menyusun antarmuka responsif, pengujian generator nama merek, dan deployment produksi di Vercel.",
+          demoUrl: "https://brandify-ai-pi.vercel.app/#names",
+          embedUrl: "https://brandify-ai-pi.vercel.app/#names"
+        }
+      ],
+
+      // Tambahkan data CTF write-up baru di array ini.
+      writeups: [],
+
+      skills: [
+        { name: "C++", category: "Programming Languages", color: "#60a5fa", desc: "Pemrograman, algoritma, dan struktur data." },
+        { name: "HTML", category: "Frontend", color: "#fb923c", desc: "Struktur semantik web modern & aksesibilitas." },
+        { name: "CSS", category: "Frontend", color: "#22d3ee", desc: "Styling halaman web dan desain responsif." },
+        { name: "PHP", category: "Backend", color: "#a78bfa", desc: "Pengembangan backend web & audit keamanan aplikasi PHP." },
+        { name: "Burp Suite", category: "Cybersecurity & Bug Hunting", color: "#f97316", desc: "Intercept proxy, Repeater, Intruder & pengujian web app." },
+        { name: "OWASP ZAP", category: "Cybersecurity & Bug Hunting", color: "#60a5fa", desc: "Audit keamanan aplikasi web & analisis kerentanan." },
+        { name: "Figma", category: "UI/UX Design", color: "#e879f9", desc: "Wireframing, UI design system & prototipe interaktif (HabitKu)." }
+      ]
+    };
+
+    /* =========================================================================
+       2. OPTIONAL WEB AUDIO SYNTHESIZER (DEFAULT OFF — NO EXTERNAL URLS)
+       ========================================================================= */
+    class SakugaAudioSynth {
+      constructor() {
+        this.enabled = false;
+        this.ctx = null;
+      }
+
+      play(mode = "slash") {
+        if (!this.enabled) return;
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const now = this.ctx.currentTime;
+
+          if (mode === "raikiri") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.12);
+          } else if (mode === "starburst") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.16);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.11);
+          }
+
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } catch (_) {
+          // Ignore audio restrictions silently
+        }
+      }
+    }
+
+    /* =========================================================================
+       3. GLOBAL SAKUGA VFX ENGINE (CANVAS + DOM PARTICLES)
+       ========================================================================= */
+    class SakugaVFXEngine {
+      constructor(canvasId, audioSynth) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas ? this.canvas.getContext("2d") : null;
+        this.audio = audioSynth;
+        this.particles = [];
+        this.slashes = [];
+        this.lightnings = [];
+        this.rings = [];
+        this.enabled = true;
+        this.forcedMode = "auto";
+        this.onomatopoeiaMap = {
+          slash: ["SLASH!", "ZING!", "CUT!"],
+          raikiri: ["ZAP!!", "CHIDORI!", "BZZT!"],
+          yutapon: ["BOOM!", "CRACK!", "SMASH!"],
+          starburst: ["UNLOCK!", "SHINE!", "CRITICAL!"]
+        };
+
+        if (this.canvas) {
+          this.resize();
+          window.addEventListener("resize", () => this.resize());
+          this.loop();
+        }
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      trigger(x, y, mode = "slash", showText = true) {
+        if (!this.enabled || !this.ctx) return;
+        const activeMode = this.forcedMode !== "auto" ? this.forcedMode : mode;
+        this.audio?.play(activeMode);
+
+        this.rings.push({
+          x,
+          y,
+          r: 6,
+          maxR: activeMode === "starburst" ? 85 : 65,
+          alpha: 1,
+          color: activeMode === "raikiri" ? "#00f0ff" : activeMode === "starburst" ? "#ffd700" : "#ff2a5f"
+        });
+
+        if (activeMode === "slash") {
+          const angle = (Math.random() - 0.5) * 1.4 - 0.4;
+          this.slashes.push({ x, y, angle, length: 130, alpha: 1, color: "#00f0ff" });
+          this.spawnSparks(x, y, 10, "#00f0ff");
+        } else if (activeMode === "raikiri") {
+          this.spawnLightning(x, y);
+          this.spawnSparks(x, y, 14, "#38bdf8");
+        } else if (activeMode === "yutapon") {
+          this.spawnYutaponCubes(x, y, 10);
+          this.triggerImpactFlash();
+        } else if (activeMode === "starburst") {
+          this.spawnSparks(x, y, 18, "#ffd700");
+          this.slashes.push({ x, y, angle: -0.5, length: 100, alpha: 1, color: "#ffd700" });
+          this.slashes.push({ x, y, angle: 0.5, length: 100, alpha: 1, color: "#ff2a5f" });
+        }
+
+        if (showText) {
+          this.spawnOnomatopoeia(x, y, activeMode);
+        }
+      }
+
+      spawnSparks(x, y, count, color) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.5 + Math.random() * 6;
+          this.particles.push({
+            type: "spark",
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2.5 + Math.random() * 3,
+            alpha: 1,
+            color
+          });
+        }
+      }
+
+      spawnYutaponCubes(x, y, count) {
+        const colors = ["#00f0ff", "#ff2a5f", "#ffd700", "#1e293b"];
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+          const speed = 3 + Math.random() * 6.5;
+          this.particles.push({
+            type: "cube",
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            gravity: 0.28,
+            size: 7 + Math.random() * 8,
+            rot: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.25,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      spawnLightning(x, y) {
+        for (let b = 0; b < 4; b++) {
+          const points = [{ x, y }];
+          let cx = x;
+          let cy = y;
+          const baseAngle = Math.random() * Math.PI * 2;
+          for (let s = 0; s < 5; s++) {
+            const jitter = (Math.random() - 0.5) * 1.3;
+            cx += Math.cos(baseAngle + jitter) * 22;
+            cy += Math.sin(baseAngle + jitter) * 22;
+            points.push({ x: cx, y: cy });
+          }
+          this.lightnings.push({ points, alpha: 1 });
+        }
+      }
+
+      triggerImpactFlash() {
+        const overlay = document.getElementById("impact-flash-overlay");
+        if (!overlay || !this.enabled) return;
+        overlay.classList.remove("impact-flash-active");
+        void overlay.offsetWidth;
+        overlay.classList.add("impact-flash-active");
+      }
+
+      spawnOnomatopoeia(x, y, mode) {
+        const list = this.onomatopoeiaMap[mode] || this.onomatopoeiaMap.slash;
+        const word = list[Math.floor(Math.random() * list.length)];
+        const el = document.createElement("div");
+        el.className = "onoma-popup";
+        el.textContent = word;
+        el.style.left = `${Math.min(Math.max(x, 60), window.innerWidth - 60)}px`;
+        el.style.top = `${Math.min(Math.max(y, 50), window.innerHeight - 40)}px`;
+
+        if (mode === "raikiri") {
+          el.style.backgroundColor = "#00f0ff";
+          el.style.color = "#000000";
+        } else if (mode === "starburst") {
+          el.style.backgroundColor = "#ffd700";
+          el.style.color = "#000000";
+        } else {
+          el.style.backgroundColor = "#ff2a5f";
+          el.style.color = "#ffffff";
+        }
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 700);
+      }
+
+      loop() {
+        if (this.ctx && this.canvas) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+          for (let i = this.rings.length - 1; i >= 0; i--) {
+            const ring = this.rings[i];
+            ring.r += (ring.maxR - ring.r) * 0.22;
+            ring.alpha -= 0.055;
+            if (ring.alpha <= 0) {
+              this.rings.splice(i, 1);
+              continue;
+            }
+            this.ctx.save();
+            this.ctx.globalAlpha = ring.alpha;
+            this.ctx.strokeStyle = ring.color;
+            this.ctx.lineWidth = 3;
+            this.ctx.beginPath();
+            this.ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+            this.ctx.stroke();
+            this.ctx.restore();
+          }
+
+          for (let i = this.slashes.length - 1; i >= 0; i--) {
+            const s = this.slashes[i];
+            s.alpha -= 0.065;
+            if (s.alpha <= 0) {
+              this.slashes.splice(i, 1);
+              continue;
+            }
+            this.ctx.save();
+            this.ctx.translate(s.x, s.y);
+            this.ctx.rotate(s.angle);
+            this.ctx.globalAlpha = s.alpha;
+            this.ctx.fillStyle = s.color;
+            this.ctx.beginPath();
+            this.ctx.moveTo(-s.length, 0);
+            this.ctx.quadraticCurveTo(0, -10 * s.alpha, s.length, 0);
+            this.ctx.quadraticCurveTo(0, 10 * s.alpha, -s.length, 0);
+            this.ctx.fill();
+            this.ctx.restore();
+          }
+
+          for (let i = this.lightnings.length - 1; i >= 0; i--) {
+            const l = this.lightnings[i];
+            l.alpha -= 0.085;
+            if (l.alpha <= 0) {
+              this.lightnings.splice(i, 1);
+              continue;
+            }
+            this.ctx.save();
+            this.ctx.globalAlpha = l.alpha;
+            this.ctx.strokeStyle = "#00f0ff";
+            this.ctx.shadowColor = "#00f0ff";
+            this.ctx.shadowBlur = 10;
+            this.ctx.lineWidth = 2.5;
+            this.ctx.beginPath();
+            l.points.forEach((pt, idx) => {
+              if (idx === 0) this.ctx.moveTo(pt.x, pt.y);
+              else this.ctx.lineTo(pt.x, pt.y);
+            });
+            this.ctx.stroke();
+            this.ctx.restore();
+          }
+
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.type === "cube") {
+              p.vy += p.gravity;
+              p.rot += p.vRot;
+              p.alpha -= 0.025;
+            } else {
+              p.vx *= 0.94;
+              p.vy *= 0.94;
+              p.alpha -= 0.045;
+            }
+            if (p.alpha <= 0) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+            this.ctx.save();
+            this.ctx.globalAlpha = p.alpha;
+            if (p.type === "cube") {
+              this.ctx.translate(p.x, p.y);
+              this.ctx.rotate(p.rot);
+              this.ctx.fillStyle = p.color;
+              this.ctx.strokeStyle = "#000000";
+              this.ctx.lineWidth = 2;
+              this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+              this.ctx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            } else {
+              this.ctx.fillStyle = p.color;
+              this.ctx.beginPath();
+              this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              this.ctx.fill();
+            }
+            this.ctx.restore();
+          }
+        }
+        requestAnimationFrame(() => this.loop());
+      }
+    }
+
+    /* =========================================================================
+       4. SECURITY HELPERS (SAFE URL VALIDATION, CLIPBOARD & TOAST)
+       ========================================================================= */
+    function sanitizeUrl(url) {
+      if (!url || typeof url !== "string") return "#";
+      const trimmed = url.trim();
+      if (
+        trimmed.startsWith("https://") ||
+        trimmed.startsWith("http://") ||
+        trimmed.startsWith("assets/") ||
+        trimmed.startsWith("#")
+      ) {
+        return trimmed;
+      }
+      return "#";
+    }
+
+    function safeCopyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text);
+          return;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+
+    function showToast(message, accent = "cyan") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const borderClass =
+        accent === "gold"
+          ? "border-sakuga-gold text-sakuga-gold"
+          : accent === "crimson"
+          ? "border-sakuga-crimson text-sakuga-crimson"
+          : "border-sakuga-cyan text-sakuga-cyan";
+      toast.className = `pointer-events-auto bg-sakuga-panel/95 backdrop-blur-md border-2 ${borderClass} rounded-2xl px-4 py-3 shadow-comic font-mono text-xs font-bold transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(20px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /* =========================================================================
+       5. APPLICATION STATE & RENDERING CONTROLLERS
+       ========================================================================= */
+    const state = {
+      lang: "id",
+      animationsEnabled: true,
+      avatarMode: "photo", // "photo" | "card"
+      activeCertGroup: "appreciation",
+      activeWuCategory: "ALL",
+      activeProjectCategory: "ALL",
+      activeProjectMethod: "ALL",
+      activeSkillCategory: "ALL",
+      modalItems: [],
+      modalIndex: 0,
+      modalZoomed: false
+    };
+
+    const audioSynth = new SakugaAudioSynth();
+    const sakugaEngine = new SakugaVFXEngine("global-sakuga-canvas", audioSynth);
+
+    document.addEventListener("click", (e) => {
+      const interactive = e.target.closest("button, a, [data-vfx]");
+      if (interactive) {
+        const mode = interactive.getAttribute("data-vfx") || "slash";
+        const rect = interactive.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        sakugaEngine.trigger(x, y, mode, true);
+      }
+    });
+
+    /* --- Cinematic Loader --- */
+    function initLoader() {
+      const loader = document.getElementById("cinematic-loader");
+      const bar = document.getElementById("loader-bar");
+      const skipBtn = document.getElementById("skip-loader-btn");
+      if (!loader || !bar) return;
+
+      let progress = 0;
+      const finish = () => {
+        loader.style.opacity = "0";
+        setTimeout(() => {
+          loader.style.display = "none";
+          sakugaEngine.trigger(window.innerWidth / 2, window.innerHeight / 2, "slash", false);
+        }, 420);
+      };
+
+      const interval = setInterval(() => {
+        progress += 25;
+        bar.style.width = `${Math.min(progress, 100)}%`;
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(finish, 200);
+        }
+      }, 180);
+
+      skipBtn?.addEventListener("click", () => {
+        clearInterval(interval);
+        finish();
+      });
+    }
+
+    /* --- Active Section Indicator on Scroll --- */
+    function initScrollSpy() {
+      const sections = Array.from(document.querySelectorAll("main section[id]"), section => section.id);
+      const navLinks = document.querySelectorAll(".nav-link");
+      window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + 140;
+        let current = "home";
+        sections.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) current = id;
+        });
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute("data-nav") === current;
+          link.classList.toggle("text-sakuga-cyan", isMatch);
+          link.classList.toggle("bg-sakuga-panel", isMatch);
+          link.classList.toggle("text-slate-300", !isMatch);
+        });
+      });
+    }
+
+    /* --- Dynamic Typing Animation --- */
+    function initTypingRoles() {
+      const target = document.getElementById("typing-role-text");
+      if (!target) return;
+      let roleIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+
+      function tick() {
+        const roles = PORTFOLIO_DATA.profile.typingRoles[state.lang] || PORTFOLIO_DATA.profile.typingRoles.id;
+        const current = roles[roleIdx % roles.length];
+
+        if (!deleting) {
+          charIdx++;
+          target.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            setTimeout(tick, 1600);
+            return;
+          }
+        } else {
+          charIdx--;
+          target.textContent = current.slice(0, charIdx);
+          if (charIdx <= 0) {
+            deleting = false;
+            roleIdx++;
+          }
+        }
+        setTimeout(tick, deleting ? 32 : 58);
+      }
+      tick();
+    }
+
+    /* --- Render Profile, Hero, Biodata & Timeline --- */
+    function renderProfileAndAbout() {
+      const p = PORTFOLIO_DATA.profile;
+      const lang = state.lang;
+
+      const summaryEl = document.getElementById("hero-summary-text");
+      if (summaryEl) summaryEl.textContent = p.heroSummary[lang];
+
+      const svgWrap = document.getElementById("hero-anime-svg-wrap");
+      const avatarImg = document.getElementById("hero-avatar-img");
+      const avatarBox = document.getElementById("hero-avatar-box");
+
+      if (svgWrap && avatarImg && avatarBox) {
+        if (state.avatarMode === "card") {
+          svgWrap.classList.remove("hidden");
+          avatarImg.classList.add("hidden");
+          avatarBox.classList.remove("bg-transparent");
+        } else {
+          svgWrap.classList.add("hidden");
+          avatarImg.classList.remove("hidden");
+          avatarImg.src = sanitizeUrl(p.avatarUrl);
+          avatarImg.onerror = () => {
+            avatarImg.onerror = null;
+            avatarImg.classList.add("hidden");
+            svgWrap.classList.remove("hidden");
+            state.avatarMode = "card";
+            const toggle = document.getElementById("avatar-frame-toggle");
+            if (toggle) toggle.textContent = "MODE: CARD";
+          };
+        }
+      }
+
+      const heroSocials = document.getElementById("hero-social-links");
+      const contactSocials = document.getElementById("contact-social-cards");
+      if (heroSocials) {
+        heroSocials.innerHTML = "";
+        p.socials.forEach((s) => {
+          const a = document.createElement("a");
+          a.href = sanitizeUrl(s.url);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.setAttribute("data-vfx", "slash");
+          a.className = `px-3.5 py-2 rounded-xl bg-sakuga-panel border ${s.color} font-mono text-xs font-bold hover:scale-105 transition`;
+          a.textContent = `${s.name} ↗`;
+          heroSocials.appendChild(a);
+        });
+      }
+
+      if (contactSocials) {
+        contactSocials.innerHTML = "";
+        p.socials.forEach((s) => {
+          const a = document.createElement("a");
+          a.href = sanitizeUrl(s.url);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.setAttribute("data-vfx", "starburst");
+          a.className = "comic-card bg-sakuga-bg rounded-2xl p-4 text-left block";
+          const title = document.createElement("p");
+          title.className = "font-display font-extrabold text-sm text-white";
+          title.textContent = s.name;
+          const handle = document.createElement("p");
+          handle.className = "font-mono text-xs text-sakuga-cyan mt-1";
+          handle.textContent = s.handle;
+          a.append(title, handle);
+          contactSocials.appendChild(a);
+        });
+      }
+
+      const bioList = document.getElementById("biodata-list");
+      if (bioList) {
+        bioList.innerHTML = "";
+        const rows = [
+          [lang === "id" ? "Nama Lengkap" : "Full Name", p.fullName],
+          [lang === "id" ? "Universitas" : "University", p.university],
+          [lang === "id" ? "Program Studi" : "Program", p.program],
+          [lang === "id" ? "Domisili" : "Location", p.location],
+          [lang === "id" ? "Status" : "Status", p.status]
+        ];
+        rows.forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "flex justify-between gap-3 py-1.5 border-b border-slate-800/70";
+          const dt = document.createElement("dt");
+          dt.className = "font-mono text-xs text-slate-400";
+          dt.textContent = k;
+          const dd = document.createElement("dd");
+          dd.className = "font-semibold text-xs sm:text-sm text-white text-right";
+          dd.textContent = v;
+          row.append(dt, dd);
+          bioList.appendChild(row);
+        });
+      }
+
+      const interestsEl = document.getElementById("interests-tags");
+      if (interestsEl) {
+        interestsEl.innerHTML = "";
+        p.interests.forEach((item) => {
+          const span = document.createElement("span");
+          span.className = "px-2.5 py-1 rounded-lg bg-sakuga-bg border border-slate-700 font-mono text-[11px] text-sakuga-cyan";
+          span.textContent = item;
+          interestsEl.appendChild(span);
+        });
+      }
+
+      const aboutBio = document.getElementById("about-bio-text");
+      if (aboutBio) aboutBio.textContent = p.aboutBio[lang];
+
+      const aboutGoal = document.getElementById("about-goal-text");
+      if (aboutGoal) aboutGoal.textContent = p.careerGoal[lang];
+
+      const tlContainer = document.getElementById("timeline-container");
+      if (tlContainer) {
+        tlContainer.innerHTML = "";
+        PORTFOLIO_DATA.timeline.forEach((item) => {
+          const wrap = document.createElement("div");
+          wrap.className = "relative pl-6";
+          const dot = document.createElement("span");
+          dot.className = "absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sakuga-cyan border-2 border-black";
+          const meta = document.createElement("div");
+          meta.className = "flex flex-wrap items-center gap-2 mb-1";
+          const yr = document.createElement("span");
+          yr.className = "font-pixel text-[9px] text-sakuga-gold";
+          yr.textContent = item.year;
+          const tg = document.createElement("span");
+          tg.className = "font-mono text-[11px] px-2 py-0.5 rounded bg-sakuga-bg text-sakuga-cyan border border-slate-700";
+          tg.textContent = item.tag;
+          meta.append(yr, tg);
+
+          const h4 = document.createElement("h4");
+          h4.className = "font-display font-bold text-base text-white";
+          h4.textContent = item.title[lang];
+
+          const desc = document.createElement("p");
+          desc.className = "text-xs sm:text-sm text-slate-400 mt-1";
+          desc.textContent = item.desc[lang];
+
+          wrap.append(dot, meta, h4, desc);
+          tlContainer.appendChild(wrap);
+        });
+      }
+    }
+
+    /* --- Auto-Calculated Achievement Statistics --- */
+    function updateStatistics() {
+      const hofs = PORTFOLIO_DATA.hallOfFame;
+      const certs = PORTFOLIO_DATA.certificates;
+      const wus = PORTFOLIO_DATA.writeups;
+      const projs = PORTFOLIO_DATA.projects;
+
+      const appCount = certs.filter((c) => c.group === "appreciation").length;
+      const trnCount = certs.filter((c) => c.group === "training").length;
+
+      const setNum = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+
+      setNum("stat-hof", hofs.length);
+      setNum("stat-cert-app", appCount);
+      setNum("stat-cert-trn", trnCount);
+      setNum("stat-writeups", wus.length);
+      setNum("stat-projects", projs.length);
+    }
+
+    /* --- Render Hall of Fame (Verified CSIRT Sumedang Only) --- */
+    function renderHallOfFame() {
+      const grid = document.getElementById("hof-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      PORTFOLIO_DATA.hallOfFame.forEach((hof) => {
+        const card = document.createElement("article");
+        card.className = "comic-card bg-sakuga-panel rounded-3xl p-6 flex flex-col justify-between gap-4 border-sakuga-gold/70";
+
+        const top = document.createElement("div");
+        top.className = "space-y-3";
+
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between gap-3";
+
+        const logo = document.createElement("div");
+        logo.className = "px-3 h-11 rounded-2xl bg-sakuga-bg border-2 border-sakuga-gold flex items-center justify-center font-pixel text-[9px] text-sakuga-gold";
+        logo.textContent = hof.logoText;
+
+        const badge = document.createElement("span");
+        badge.className = "px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/50 font-mono text-[11px] text-emerald-300";
+        badge.textContent = "Responsible Disclosure";
+
+        header.append(logo, badge);
+
+        const title = document.createElement("h3");
+        title.className = "font-display font-extrabold text-lg text-white";
+        title.textContent = hof.orgName;
+
+        const sub = document.createElement("p");
+        sub.className = "font-mono text-xs text-sakuga-gold";
+        sub.textContent = `${hof.appreciationType} • ${hof.year}`;
+
+        const desc = document.createElement("p");
+        desc.className = "text-xs sm:text-sm text-slate-300 leading-relaxed";
+        desc.textContent = hof.contribution;
+
+        top.append(header, title, sub, desc);
+
+        const link = document.createElement("a");
+        link.href = sanitizeUrl(hof.hofUrl);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("data-vfx", "starburst");
+        link.className = "btn-sakuga w-full py-2.5 px-4 rounded-xl bg-sakuga-gold text-black font-display font-extrabold text-xs text-center block";
+        link.textContent = "View Official Hall of Fame ↗";
+
+        card.append(top, link);
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- High-Resolution Certificate Replica Graphic Builder --- */
+    function buildCertificateReplicaElement(cert, isLarge = false) {
+      const wrap = document.createElement("div");
+      wrap.className = `relative rounded-2xl border-2 bg-gradient-to-br from-[#0c1222] via-[#111930] to-[#080c16] ${
+        isLarge ? "p-6 sm:p-10" : "p-4"
+      } overflow-hidden select-none`;
+      wrap.style.borderColor = cert.accent;
+
+      const innerBorder = document.createElement("div");
+      innerBorder.className = `border border-dashed rounded-xl ${isLarge ? "p-6 space-y-4" : "p-3 space-y-2"} text-center`;
+      innerBorder.style.borderColor = `${cert.accent}66`;
+
+      const seal = document.createElement("div");
+      seal.className = "inline-block px-2.5 py-0.5 rounded bg-black/80 border font-pixel text-[8px]";
+      seal.style.borderColor = cert.accent;
+      seal.style.color = cert.accent;
+      seal.textContent = cert.sealLabel;
+
+      const certHeading = document.createElement("p");
+      certHeading.className = isLarge
+        ? "font-pixel text-xs sm:text-sm text-white tracking-wider"
+        : "font-pixel text-[8px] text-slate-300";
+      certHeading.textContent =
+        cert.group === "appreciation" ? "SERTIFIKAT APRESIASI / PENGHARGAAN" : "CERTIFICATE OF PARTICIPATION";
+
+      const recipient = document.createElement("p");
+      recipient.className = isLarge
+        ? "font-display font-extrabold text-2xl sm:text-3xl text-sakuga-gold"
+        : "font-display font-extrabold text-base text-sakuga-gold";
+      recipient.textContent = "Gideon Morris Simamora";
+
+      const citation = document.createElement("p");
+      citation.className = isLarge
+        ? "text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed"
+        : "text-[11px] text-slate-300 line-clamp-2";
+      citation.textContent = cert.citationText;
+
+      const footerMeta = document.createElement("div");
+      footerMeta.className = "pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-slate-400";
+      const dateSpan = document.createElement("span");
+      dateSpan.textContent = `${cert.location}, ${cert.date}`;
+      const idSpan = document.createElement("span");
+      idSpan.style.color = cert.accent;
+      idSpan.textContent = cert.credentialId;
+      footerMeta.append(dateSpan, idSpan);
+
+      innerBorder.append(seal, certHeading, recipient, citation, footerMeta);
+
+      if (isLarge) {
+        const signer = document.createElement("p");
+        signer.className = "font-mono text-xs text-sakuga-cyan pt-2";
+        signer.textContent = `Pejabat / Penerbit: ${cert.officialName}`;
+        innerBorder.appendChild(signer);
+      }
+
+      wrap.appendChild(innerBorder);
+      return wrap;
+    }
+
+    /* --- Render Certificate Gallery (Appreciation vs Training) --- */
+    function renderCertificates() {
+      const grid = document.getElementById("cert-grid");
+      const searchInput = document.getElementById("cert-search-input");
+      const subSelect = document.getElementById("cert-subcat-select");
+      if (!grid || !searchInput || !subSelect) return;
+
+      const allGroupCerts = PORTFOLIO_DATA.certificates.filter((c) => c.group === state.activeCertGroup);
+
+      const currentSub = subSelect.value;
+      const subcats = ["ALL", ...new Set(allGroupCerts.map((c) => c.subCategory))];
+      subSelect.innerHTML = "";
+      subcats.forEach((sc) => {
+        const opt = document.createElement("option");
+        opt.value = sc;
+        opt.textContent = sc === "ALL" ? "Semua Subkategori" : sc;
+        if (sc === currentSub) opt.selected = true;
+        subSelect.appendChild(opt);
+      });
+
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedSub = subSelect.value;
+
+      const filtered = allGroupCerts.filter((c) => {
+        const matchSub = selectedSub === "ALL" || c.subCategory === selectedSub;
+        const matchQuery =
+          !query ||
+          c.title.toLowerCase().includes(query) ||
+          c.issuer.toLowerCase().includes(query) ||
+          c.subCategory.toLowerCase().includes(query) ||
+          c.credentialId.toLowerCase().includes(query);
+        return matchSub && matchQuery;
+      });
+
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full comic-card bg-sakuga-panel rounded-3xl p-8 text-center font-mono text-xs text-slate-400">Tidak ada sertifikat yang sesuai pencarian.</div>`;
+        return;
+      }
+
+      filtered.forEach((cert, idx) => {
+        const card = document.createElement("article");
+        card.className = "comic-card bg-sakuga-panel rounded-3xl p-4 flex flex-col justify-between gap-4";
+
+        const topSection = document.createElement("div");
+        topSection.className = "space-y-3";
+
+        const replica = buildCertificateReplicaElement(cert, false);
+
+        const title = document.createElement("h3");
+        title.className = "font-display font-extrabold text-base text-white leading-snug";
+        title.textContent = cert.title;
+
+        const issuer = document.createElement("p");
+        issuer.className = "font-mono text-xs text-sakuga-gold";
+        issuer.textContent = `${cert.issuer}`;
+
+        topSection.append(replica, title, issuer);
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "flex gap-2";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.setAttribute("data-vfx", "starburst");
+        previewBtn.className = "btn-sakuga flex-1 py-2.5 px-3 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs cursor-pointer";
+        previewBtn.textContent = "Preview Resolusi Tinggi";
+        previewBtn.addEventListener("click", () => openCertificateModal(filtered, idx));
+
+        const pdfBtn = document.createElement("a");
+        pdfBtn.href = sanitizeUrl(cert.pdfUrl);
+        pdfBtn.target = "_blank";
+        pdfBtn.rel = "noopener noreferrer";
+        pdfBtn.setAttribute("data-vfx", "slash");
+        pdfBtn.className = "btn-sakuga py-2.5 px-3 rounded-xl bg-sakuga-gold text-black font-mono text-xs font-bold";
+        pdfBtn.textContent = "PDF ↗";
+
+        btnRow.append(previewBtn, pdfBtn);
+        card.append(topSection, btnRow);
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- Build Custom Interactive Card Miniature for Projects --- */
+    function createProjectVisualBanner(proj) {
+      const accent = proj.bannerAccent || "#00f0ff";
+      const box = document.createElement("div");
+      box.className = "relative h-44 bg-sakuga-bg border-b border-slate-800 p-4 flex flex-col justify-between overflow-hidden";
+      box.style.background = `radial-gradient(circle at 85% 20%, ${accent}33, #07090f 75%)`;
+
+      const topRow = document.createElement("div");
+      topRow.className = "flex items-center justify-between gap-2 z-10";
+
+      const catTag = document.createElement("span");
+      catTag.className = "px-2.5 py-1 rounded-lg bg-black/85 border font-mono text-[10px] font-bold";
+      catTag.style.borderColor = accent;
+      catTag.style.color = accent;
+      catTag.textContent = proj.category;
+
+      const methodTag = document.createElement("span");
+      methodTag.className = `px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold border ${
+        proj.devMethod === "Vibe Coding"
+          ? "bg-sakuga-gold text-black border-black"
+          : "bg-sakuga-panel text-sakuga-cyan border-sakuga-cyan/50"
+      }`;
+      methodTag.textContent = proj.devMethod;
+
+      topRow.append(catTag, methodTag);
+
+      const centerArt = document.createElement("div");
+      centerArt.className = "z-10 flex items-center justify-between gap-3 bg-sakuga-panel/85 border border-slate-700/80 rounded-2xl p-3";
+
+      const leftInfo = document.createElement("div");
+      const codeBadge = document.createElement("p");
+      codeBadge.className = "font-pixel text-[9px] text-white";
+      codeBadge.textContent = proj.bannerCode;
+      const statusText = document.createElement("p");
+      statusText.className = "font-mono text-[10px] text-slate-400 mt-1";
+      statusText.textContent = `${proj.year} • ${proj.status}`;
+      leftInfo.append(codeBadge, statusText);
+
+      const previewPill = document.createElement("span");
+      previewPill.className = "px-2.5 py-1 rounded-lg bg-black/70 border border-slate-700 font-mono text-[10px] text-emerald-400 shrink-0";
+      previewPill.textContent =
+        proj.previewType === "figma"
+          ? "PHONE MOCKUP"
+          : proj.previewType === "website"
+          ? "BROWSER MOCKUP"
+          : "INTERACTIVE LAB";
+
+      centerArt.append(leftInfo, previewPill);
+      box.append(topRow, centerArt);
+      return box;
+    }
+
+    /* --- Render Projects Showcase --- */
+    function renderProjects() {
+      const pillsEl = document.getElementById("project-category-pills");
+      const grid = document.getElementById("projects-grid");
+      if (!pillsEl || !grid) return;
+
+      const categories = ["ALL", ...new Set(PORTFOLIO_DATA.projects.map(p => p.filterGroup))];
+
+      pillsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-vfx", "yutapon");
+        const active = state.activeProjectCategory === cat;
+        btn.className = `px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold border transition cursor-pointer ${
+          active
+            ? "bg-sakuga-cyan text-black border-black shadow-comic"
+            : "bg-sakuga-panel text-slate-300 border-slate-700 hover:border-sakuga-cyan"
+        }`;
+        btn.textContent = cat === "ALL" ? "All" : cat;
+        btn.addEventListener("click", () => {
+          state.activeProjectCategory = cat;
+          renderProjects();
+        });
+        pillsEl.appendChild(btn);
+      });
+
+      const list = PORTFOLIO_DATA.projects.filter((p) => {
+        const matchCat = state.activeProjectCategory === "ALL" || p.filterGroup === state.activeProjectCategory;
+        const matchMethod = state.activeProjectMethod === "ALL" || p.devMethod === state.activeProjectMethod;
+        return matchCat && matchMethod;
+      });
+
+      grid.innerHTML = "";
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full comic-card bg-sakuga-panel rounded-3xl p-8 text-center font-mono text-xs text-slate-400">Tidak ada proyek pada filter kategori/metode ini.</div>`;
+        return;
+      }
+
+      list.forEach((proj, idx) => {
+        const card = document.createElement("article");
+        card.className = "comic-card bg-sakuga-panel rounded-3xl overflow-hidden flex flex-col justify-between";
+
+        const visualBanner = createProjectVisualBanner(proj);
+
+        const content = document.createElement("div");
+        content.className = "p-5 space-y-3 flex-1";
+        const title = document.createElement("h3");
+        title.className = "font-display font-extrabold text-lg text-white";
+        title.textContent = proj.title;
+
+        const desc = document.createElement("p");
+        desc.className = "text-xs sm:text-sm text-slate-300 leading-relaxed";
+        desc.textContent = proj.description;
+
+        const techRow = document.createElement("div");
+        techRow.className = "flex flex-wrap gap-1.5";
+        proj.tech.forEach((t) => {
+          const sp = document.createElement("span");
+          sp.className = "px-2 py-0.5 rounded bg-sakuga-bg border border-slate-700 font-mono text-[11px] text-slate-300";
+          sp.textContent = t;
+          techRow.appendChild(sp);
+        });
+        content.append(title, desc, techRow);
+
+        const actions = document.createElement("div");
+        actions.className = "px-5 pb-5 pt-2 flex gap-2";
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.setAttribute("data-vfx", "yutapon");
+        previewBtn.className = "btn-sakuga flex-1 py-2.5 px-3 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs cursor-pointer";
+        previewBtn.textContent = "Interactive Preview";
+        previewBtn.addEventListener("click", () => openProjectModal(list, idx));
+
+        actions.appendChild(previewBtn);
+
+        if (proj.demoUrl && proj.demoUrl.startsWith("https://")) {
+          const extLink = document.createElement("a");
+          extLink.href = sanitizeUrl(proj.demoUrl);
+          extLink.target = "_blank";
+          extLink.rel = "noopener noreferrer";
+          extLink.setAttribute("data-vfx", "starburst");
+          extLink.className = "btn-sakuga py-2.5 px-3.5 rounded-xl bg-sakuga-gold text-black font-mono text-xs font-bold";
+          extLink.textContent = proj.previewType === "figma" ? "Figma ↗" : "Live ↗";
+          actions.appendChild(extLink);
+        }
+
+        card.append(visualBanner, content, actions);
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- Render CTF Write-ups --- */
+    function renderWriteups() {
+      const pillsEl = document.getElementById("wu-category-pills");
+      const grid = document.getElementById("wu-grid");
+      const searchEl = document.getElementById("wu-search-input");
+      const sortEl = document.getElementById("wu-sort-select");
+      if (!pillsEl || !grid || !searchEl || !sortEl) return;
+      const hasWriteups = PORTFOLIO_DATA.writeups.length > 0;
+      pillsEl.style.display = hasWriteups ? "" : "none";
+      searchEl.parentElement.style.display = hasWriteups ? "" : "none";
+
+      const categories = [
+        "ALL",
+        "Web Exploitation",
+        "Cryptography",
+        "Digital Forensics",
+        "Reverse Engineering",
+        "OSINT",
+        "Binary Exploitation",
+        "Miscellaneous"
+      ];
+
+      pillsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-vfx", "raikiri");
+        const active = state.activeWuCategory === cat;
+        btn.className = `px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold border transition cursor-pointer ${
+          active
+            ? "bg-sakuga-crimson text-white border-black shadow-comic"
+            : "bg-sakuga-panel text-slate-300 border-slate-700 hover:border-sakuga-crimson"
+        }`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.activeWuCategory = cat;
+          renderWriteups();
+        });
+        pillsEl.appendChild(btn);
+      });
+
+      const query = searchEl.value.trim().toLowerCase();
+      let list = PORTFOLIO_DATA.writeups.filter((w) => {
+        const matchCat = state.activeWuCategory === "ALL" || w.category === state.activeWuCategory;
+        const matchQ =
+          !query ||
+          w.title.toLowerCase().includes(query) ||
+          w.competition.toLowerCase().includes(query) ||
+          w.tools.some((t) => t.toLowerCase().includes(query));
+        return matchCat && matchQ;
+      });
+
+      if (sortEl.value === "points") {
+        list = [...list].sort((a, b) => b.points - a.points);
+      }
+
+      grid.innerHTML = "";
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full comic-card bg-sakuga-panel rounded-3xl p-8 text-center font-mono text-xs text-slate-400">${PORTFOLIO_DATA.writeups.length ? "Belum ada write-up pada kategori ini." : "Belum ada CTF write-up. Dokumentasi akan diperbarui."}</div>`;
+        return;
+      }
+
+      list.forEach((wu, idx) => {
+        const card = document.createElement("article");
+        card.className = "comic-card bg-sakuga-panel rounded-3xl p-6 flex flex-col justify-between gap-4";
+
+        const top = document.createElement("div");
+        top.className = "space-y-3";
+
+        const meta = document.createElement("div");
+        meta.className = "flex flex-wrap items-center justify-between gap-2";
+        const catBadge = document.createElement("span");
+        catBadge.className = "px-2.5 py-1 rounded-lg bg-sakuga-crimson/20 border border-sakuga-crimson font-mono text-[11px] text-sakuga-crimson font-bold";
+        catBadge.textContent = wu.category;
+
+        const pts = document.createElement("span");
+        pts.className = "font-pixel text-[9px] text-sakuga-gold";
+        pts.textContent = `${wu.points} PTS • ${wu.difficulty}`;
+        meta.append(catBadge, pts);
+
+        const title = document.createElement("h3");
+        title.className = "font-display font-extrabold text-lg text-white";
+        title.textContent = wu.title;
+
+        const comp = document.createElement("p");
+        comp.className = "font-mono text-xs text-slate-400";
+        comp.textContent = `${wu.competition} • ${wu.date} • ${wu.readTime}`;
+
+        const summary = document.createElement("p");
+        summary.className = "text-xs sm:text-sm text-slate-300";
+        summary.textContent = wu.summary;
+
+        const toolsWrap = document.createElement("div");
+        toolsWrap.className = "flex flex-wrap gap-1.5";
+        wu.tools.forEach((tool) => {
+          const t = document.createElement("span");
+          t.className = "px-2 py-0.5 rounded bg-sakuga-bg border border-slate-700 font-mono text-[11px] text-sakuga-cyan";
+          t.textContent = tool;
+          toolsWrap.appendChild(t);
+        });
+
+        top.append(meta, title, comp, summary, toolsWrap);
+
+        const readBtn = document.createElement("button");
+        readBtn.type = "button";
+        readBtn.setAttribute("data-vfx", "raikiri");
+        readBtn.className = "btn-sakuga w-full py-2.5 px-4 rounded-xl bg-sakuga-crimson text-white font-display font-extrabold text-xs cursor-pointer";
+        readBtn.textContent = "Read Full Write-up & Exploit Code ->";
+        readBtn.addEventListener("click", () => openWriteupModal(list, idx));
+
+        card.append(top, readBtn);
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- Render Skills & Tools Grid --- */
+    function renderSkills() {
+      const pillsEl = document.getElementById("skills-category-pills");
+      const grid = document.getElementById("skills-grid");
+      if (!pillsEl || !grid) return;
+
+      const categories = ["ALL", ...new Set(PORTFOLIO_DATA.skills.map(s => s.category))];
+
+      pillsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-vfx", "slash");
+        const active = state.activeSkillCategory === cat;
+        btn.className = `px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold border transition cursor-pointer ${
+          active
+            ? "bg-sakuga-purple text-white border-black shadow-comic"
+            : "bg-sakuga-panel text-slate-300 border-slate-700 hover:border-sakuga-purple"
+        }`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.activeSkillCategory = cat;
+          renderSkills();
+        });
+        pillsEl.appendChild(btn);
+      });
+
+      const items = PORTFOLIO_DATA.skills.filter(
+        (s) => state.activeSkillCategory === "ALL" || s.category === state.activeSkillCategory
+      );
+
+      grid.innerHTML = "";
+      items.forEach((skill) => {
+        const card = document.createElement("div");
+        card.className = "comic-card bg-sakuga-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5 group";
+
+        const top = document.createElement("div");
+        top.className = "flex items-center gap-2.5";
+
+        const badge = document.createElement("div");
+        badge.className = "w-9 h-9 rounded-xl bg-sakuga-bg border border-slate-700 flex items-center justify-center font-pixel text-[9px] shrink-0";
+        badge.style.color = skill.color;
+        badge.textContent = skill.name.slice(0, 3).toUpperCase();
+
+        const titleWrap = document.createElement("div");
+        const name = document.createElement("h3");
+        name.className = "font-display font-bold text-sm text-white group-hover:text-sakuga-cyan transition-colors";
+        name.textContent = skill.name;
+
+        const cat = document.createElement("span");
+        cat.className = "font-mono text-[10px] text-slate-400 block";
+        cat.textContent = skill.category;
+
+        titleWrap.append(name, cat);
+        top.append(badge, titleWrap);
+
+        const desc = document.createElement("p");
+        desc.className = "text-[11px] text-slate-300 leading-snug";
+        desc.textContent = skill.desc;
+
+        card.append(top, desc);
+        grid.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       6. UNIVERSAL HIGH-RES MODAL SYSTEM (CERTIFICATES, PROJECTS, WRITE-UPS & CV)
+       ========================================================================= */
+    const modal = document.getElementById("universal-modal");
+    const modalDialog = document.getElementById("modal-dialog");
+    const modalBadge = document.getElementById("modal-badge");
+    const modalTitle = document.getElementById("modal-title");
+    const modalBody = document.getElementById("modal-body");
+    const modalPrevBtn = document.getElementById("modal-prev-btn");
+    const modalNextBtn = document.getElementById("modal-next-btn");
+    const modalZoomBtn = document.getElementById("modal-zoom-btn");
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modalBody.innerHTML = "";
+      state.modalZoomed = false;
+      modalZoomBtn.classList.add("hidden");
+    }
+
+    document.getElementById("modal-close-btn")?.addEventListener("click", closeModal);
+    document.getElementById("modal-fullscreen-btn")?.addEventListener("click", () => {
+      if (!modalDialog) return;
+      modalDialog.classList.toggle("max-w-5xl");
+      modalDialog.classList.toggle("max-w-full");
+      modalDialog.classList.toggle("h-[95vh]");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function showModalContainer(items, index, renderFn, enableZoom = false) {
+      state.modalItems = items;
+      state.modalIndex = index;
+      state.modalZoomed = false;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (enableZoom) {
+        modalZoomBtn.classList.remove("hidden");
+        modalZoomBtn.textContent = "Zoom 120%";
+      } else {
+        modalZoomBtn.classList.add("hidden");
+      }
+
+      if (items.length > 1) {
+        modalPrevBtn.classList.remove("hidden");
+        modalNextBtn.classList.remove("hidden");
+        modalPrevBtn.onclick = () => {
+          state.modalIndex = (state.modalIndex - 1 + items.length) % items.length;
+          renderFn(items[state.modalIndex]);
+        };
+        modalNextBtn.onclick = () => {
+          state.modalIndex = (state.modalIndex + 1) % items.length;
+          renderFn(items[state.modalIndex]);
+        };
+      } else {
+        modalPrevBtn.classList.add("hidden");
+        modalNextBtn.classList.add("hidden");
+      }
+      renderFn(items[index]);
+    }
+
+    function openCertificateModal(items, index) {
+      showModalContainer(
+        items,
+        index,
+        (cert) => {
+          modalBadge.textContent = `${
+            cert.group === "appreciation" ? "CERTIFICATE OF APPRECIATION" : "TRAINING & WORKSHOP"
+          } // ${cert.subCategory}`;
+          modalTitle.textContent = cert.title;
+          modalBody.innerHTML = "";
+
+          const zoomContainer = document.createElement("div");
+          zoomContainer.className = "transition-transform duration-200 origin-top";
+          const replica = buildCertificateReplicaElement(cert, true);
+          zoomContainer.appendChild(replica);
+
+          modalZoomBtn.onclick = () => {
+            state.modalZoomed = !state.modalZoomed;
+            zoomContainer.style.transform = state.modalZoomed ? "scale(1.15)" : "scale(1)";
+            modalZoomBtn.textContent = state.modalZoomed ? "Reset Zoom" : "Zoom 120%";
+          };
+
+          const btnRow = document.createElement("div");
+          btnRow.className = "flex flex-wrap gap-3 pt-2";
+          const pdfLink = document.createElement("a");
+          pdfLink.href = sanitizeUrl(cert.pdfUrl);
+          pdfLink.target = "_blank";
+          pdfLink.rel = "noopener noreferrer";
+          pdfLink.className = "btn-sakuga px-5 py-2.5 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs";
+          pdfLink.textContent = "Buka Dokumen PDF Lokal ↗";
+          btnRow.appendChild(pdfLink);
+
+          modalBody.append(zoomContainer, btnRow);
+        },
+        true
+      );
+    }
+
+    function openProjectModal(items, index) {
+      showModalContainer(items, index, (proj) => {
+        modalBadge.textContent = `INTERACTIVE PREVIEW // ${proj.category} (${proj.devMethod})`;
+        modalTitle.textContent = proj.title;
+        modalBody.innerHTML = "";
+
+        const previewFrame = document.createElement("div");
+        previewFrame.className = "rounded-2xl border-2 border-slate-700 bg-sakuga-bg overflow-hidden";
+
+        if (proj.previewType === "figma") {
+          // Smartphone Prototype Mockup Frame for HabitKu Figma
+          const topBar = document.createElement("div");
+          topBar.className = "px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2";
+          topBar.innerHTML = `<span class="font-mono text-xs text-sakuga-crimson font-bold">SMARTPHONE PROTOTYPE MOCKUP — HABITKU (FIGMA)</span><span class="font-mono text-[11px] text-slate-400">Interaktif langsung di layar</span>`;
+
+          const phoneOuter = document.createElement("div");
+          phoneOuter.className = "p-4 sm:p-6 flex justify-center bg-[#06080f]";
+          const phoneBezel = document.createElement("div");
+          phoneBezel.className = "w-full max-w-[390px] rounded-[2.4rem] border-4 border-slate-700 bg-black p-2.5 shadow-comic-cyan";
+          const notch = document.createElement("div");
+          notch.className = "w-24 h-4 bg-slate-800 rounded-full mx-auto mb-2";
+
+          const iframe = document.createElement("iframe");
+          iframe.src = sanitizeUrl(proj.embedUrl);
+          iframe.title = `${proj.title} — Figma Prototype`;
+          iframe.className = "w-full h-[520px] rounded-[1.8rem] border-0 bg-black";
+          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
+          iframe.setAttribute("allowfullscreen", "true");
+          iframe.loading = "lazy";
+
+          phoneBezel.append(notch, iframe);
+          phoneOuter.appendChild(phoneBezel);
+          previewFrame.append(topBar, phoneOuter);
+        } else if (proj.previewType === "website") {
+          // Browser Mockup Frame for Brandify AI
+          const browserBar = document.createElement("div");
+          browserBar.className = "px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-3";
+          browserBar.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-sakuga-crimson shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-sakuga-gold shrink-0"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span class="ml-2 px-3 py-0.5 rounded-lg bg-black/70 border border-slate-700 font-mono text-[11px] text-sakuga-cyan truncate">${proj.demoUrl}</span>
+            </div>
+            <span class="font-pixel text-[8px] text-sakuga-gold shrink-0">LIVE BROWSER</span>
+          `;
+
+          const iframe = document.createElement("iframe");
+          iframe.src = sanitizeUrl(proj.embedUrl);
+          iframe.title = `${proj.title} — Brandify AI Live Preview`;
+          iframe.className = "w-full h-[460px] sm:h-[520px] border-0 bg-white";
+          iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+          iframe.loading = "lazy";
+
+          previewFrame.append(browserBar, iframe);
+        } else if (proj.previewType === "ai-maze") {
+          // Interactive AI Maze Pathfinding Visualization (A* C++ Simulation)
+          previewFrame.innerHTML = `
+            <div class="p-4 bg-slate-900 border-b border-slate-800 font-mono text-xs text-sakuga-cyan flex justify-between">
+              <span>INTELLIGENT SYSTEM DEMO: A* MAZE PATHFINDING SOLVER (C++)</span>
+              <span class="text-emerald-400">OPTIMAL PATH FOUND (11 STEPS)</span>
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row items-center justify-center gap-6">
+              <div class="grid grid-cols-7 gap-1.5 bg-black p-3 rounded-2xl border border-slate-700">
+                ${[
+                  "S","*","*","#",".",".",".",
+                  ".","#","*","#",".","#",".",
+                  ".","#","*","*","*","#",".",
+                  ".","#","#","#","*",".","#",
+                  ".",".",".",".","*","*","G"
+                ].map(cell => {
+                  const cls = cell === "S" ? "bg-sakuga-cyan text-black font-bold"
+                    : cell === "G" ? "bg-sakuga-gold text-black font-bold"
+                    : cell === "*" ? "bg-emerald-400/80 text-black font-bold"
+                    : cell === "#" ? "bg-slate-800 text-slate-600"
+                    : "bg-sakuga-panel text-slate-500";
+                  return `<div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs ${cls}">${cell}</div>`;
+                }).join("")}
+              </div>
+              <div class="font-mono text-xs space-y-2 text-slate-300">
+                <p><span class="text-sakuga-cyan font-bold">[S]</span> Start Node (0,0)</p>
+                <p><span class="text-sakuga-gold font-bold">[G]</span> Goal Node (6,4)</p>
+                <p><span class="text-emerald-400 font-bold">[*]</span> Optimal A* Heuristic Path</p>
+                <p><span class="text-slate-400 font-bold">[#]</span> Obstacle Wall</p>
+                <p class="text-sakuga-purple pt-1">Heuristic: Manhattan Distance h(n)</p>
+              </div>
+            </div>
+          `;
+        } else if (proj.previewType === "network-topology") {
+          previewFrame.innerHTML = `
+            <div class="p-4 bg-slate-900 border-b border-slate-800 font-mono text-xs text-sakuga-purple flex justify-between">
+              <span>ENTERPRISE VLAN, OSPF &amp; FIREWALL TOPOLOGY VISUALIZER</span>
+              <span class="text-emerald-400">ACL ENFORCED</span>
+            </div>
+            <div class="p-6 flex flex-col items-center gap-4">
+              <svg viewBox="0 0 520 185" class="w-full max-w-xl h-44">
+                <line x1="260" y1="35" x2="110" y2="125" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="5,5" />
+                <line x1="260" y1="35" x2="410" y2="125" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="5,5" />
+                <line x1="110" y1="125" x2="410" y2="125" stroke="#ff2a5f" stroke-width="2" />
+                <rect x="190" y="12" width="140" height="44" rx="10" fill="#0f1422" stroke="#ffd700" stroke-width="2"/>
+                <text x="260" y="38" fill="#ffd700" font-size="11" font-family="monospace" text-anchor="middle">CORE-OSPF + ACL</text>
+                <rect x="35" y="102" width="150" height="48" rx="10" fill="#0f1422" stroke="#00f0ff" stroke-width="2"/>
+                <text x="110" y="130" fill="#00f0ff" font-size="10" font-family="monospace" text-anchor="middle">VLAN 10: SEC LAB</text>
+                <rect x="335" y="102" width="150" height="48" rx="10" fill="#0f1422" stroke="#ff2a5f" stroke-width="2"/>
+                <text x="410" y="130" fill="#ff2a5f" font-size="10" font-family="monospace" text-anchor="middle">VLAN 20: DMZ SERVER</text>
+              </svg>
+              <p class="font-mono text-xs text-slate-400 text-center">Extended ACL: Deny unauthorized lateral traffic &bull; OSPF Area 0 Converged</p>
+            </div>
+          `;
+        } else {
+          previewFrame.innerHTML = `
+            <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 font-mono text-xs text-sakuga-cyan">
+              AUTOMATED RECON &amp; SECURITY HEADER SCANNER OUTPUT
+            </div>
+            <pre class="p-5 font-mono text-xs text-emerald-300 overflow-x-auto">$ python3 recon_auditor.py --domain target.go.id
+[+] Enumerating passive subdomains... 14 live hosts discovered
+[+] Auditing HTTP Security Headers:
+    Content-Security-Policy   : PRESENT
+    Strict-Transport-Security : max-age=31536000; includeSubDomains
+    X-Frame-Options           : DENY
+    X-Content-Type-Options    : nosniff
+[+] Report exported to recon_report.json</pre>
+          `;
+        }
+
+        const details = document.createElement("div");
+        details.className = "space-y-3";
+        const desc = document.createElement("p");
+        desc.className = "text-slate-200 leading-relaxed";
+        desc.textContent = proj.description;
+
+        const contrib = document.createElement("p");
+        contrib.className = "text-xs text-sakuga-cyan font-mono";
+        contrib.textContent = `Kontribusi Pribadi: ${proj.contribution} | Metode: ${proj.devMethodLabel}`;
+
+        details.append(desc, contrib);
+
+        if (proj.demoUrl && proj.demoUrl.startsWith("https://")) {
+          const btnRow = document.createElement("div");
+          btnRow.className = "pt-2";
+          const demoA = document.createElement("a");
+          demoA.href = sanitizeUrl(proj.demoUrl);
+          demoA.target = "_blank";
+          demoA.rel = "noopener noreferrer";
+          demoA.className = "btn-sakuga inline-block px-5 py-2.5 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs";
+          demoA.textContent =
+            proj.previewType === "figma" ? "Buka Prototype di Figma ↗" : "Buka Live Web di Tab Baru ↗";
+          btnRow.appendChild(demoA);
+          details.appendChild(btnRow);
+        }
+
+        modalBody.append(previewFrame, details);
+      });
+    }
+
+    function openWriteupModal(items, index) {
+      showModalContainer(items, index, (wu) => {
+        modalBadge.textContent = `CTF WRITE-UP // ${wu.category} (${wu.points} PTS)`;
+        modalTitle.textContent = wu.title;
+        modalBody.innerHTML = "";
+
+        const toc = document.createElement("div");
+        toc.className = "p-4 rounded-2xl bg-sakuga-bg border border-slate-800 font-mono text-xs space-y-1";
+        toc.innerHTML = `<p class="text-sakuga-cyan font-bold mb-1">TABLE OF CONTENTS</p><p>1. Challenge Overview &amp; Tools</p><p>2. Step-by-Step Methodology</p><p>3. Exploit / Solver Script</p><p>4. Security Lesson Learned</p>`;
+
+        const overview = document.createElement("p");
+        overview.className = "text-slate-300 leading-relaxed";
+        overview.textContent = wu.summary;
+
+        const methTitle = document.createElement("h4");
+        methTitle.className = "font-display font-bold text-base text-sakuga-gold";
+        methTitle.textContent = "2. Methodology";
+
+        const ul = document.createElement("ol");
+        ul.className = "list-decimal list-inside space-y-1.5 text-slate-300";
+        wu.methodology.forEach((step) => {
+          const li = document.createElement("li");
+          li.textContent = step;
+          ul.appendChild(li);
+        });
+
+        const codeHeader = document.createElement("div");
+        codeHeader.className = "flex items-center justify-between bg-slate-900 px-4 py-2 rounded-t-2xl border border-slate-700";
+        const codeLabel = document.createElement("span");
+        codeLabel.className = "font-mono text-xs text-sakuga-cyan";
+        codeLabel.textContent = "solver_exploit.py";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "px-3 py-1 rounded-lg bg-sakuga-cyan text-black font-mono text-xs font-bold cursor-pointer";
+        copyBtn.textContent = "Copy Code";
+        copyBtn.addEventListener("click", () => {
+          safeCopyText(wu.codeSnippet);
+          showToast("Exploit code berhasil disalin!", "cyan");
+        });
+        codeHeader.append(codeLabel, copyBtn);
+
+        const pre = document.createElement("pre");
+        pre.className = "bg-[#05070c] p-4 rounded-b-2xl border-x border-b border-slate-700 overflow-x-auto font-mono text-xs text-emerald-300";
+        pre.textContent = wu.codeSnippet;
+
+        const takeawayBox = document.createElement("div");
+        takeawayBox.className = "p-4 rounded-2xl bg-sakuga-crimson/10 border-l-4 border-sakuga-crimson";
+        takeawayBox.textContent = `Remediation & Lesson: ${wu.takeaway}`;
+
+        modalBody.append(toc, overview, methTitle, ul, codeHeader, pre, takeawayBox);
+      });
+    }
+
+    function openCvPreviewModal() {
+      showModalContainer([PORTFOLIO_DATA.profile], 0, (p) => {
+        modalBadge.textContent = "CURRICULUM VITAE // SUMMARY SHEET";
+        modalTitle.textContent = `CV — ${p.fullName}`;
+        modalBody.innerHTML = "";
+
+        const sheet = document.createElement("div");
+        sheet.className = "rounded-2xl border-2 border-sakuga-gold bg-sakuga-bg p-6 space-y-4 font-sans";
+        sheet.innerHTML = `
+          <div class="border-b border-slate-800 pb-4 flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <h4 class="font-display font-extrabold text-2xl text-white">${p.fullName}</h4>
+              <p class="font-mono text-xs text-sakuga-cyan">${p.university} — ${p.program}</p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-sakuga-gold/15 border border-sakuga-gold font-mono text-xs text-sakuga-gold">Independent Security Researcher</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">${p.aboutBio.id}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-3.5 rounded-xl bg-sakuga-panel border border-slate-800">
+              <p class="font-bold text-sakuga-gold mb-1.5">HALL OF FAME &amp; APRESIASI</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-300">
+                <li>Hall of Fame — CSIRT Kab. Sumedang</li>
+                <li>Apresiasi — Diskominfo Kab. Humbang Hasundutan</li>
+                <li>Apresiasi — Diskominfostandi Kota Bekasi</li>
+                <li>Finalis NCS — APTIKOMFEST 2026</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sakuga-panel border border-slate-800">
+              <p class="font-bold text-sakuga-cyan mb-1.5">UNGGULAN PROYEK &amp; TECH</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-300">
+                <li>HabitKu (UI/UX Figma Mobile Prototype)</li>
+                <li>Brandify AI (Vibe Coding Web App)</li>
+                <li>C++, HTML, CSS, PHP, Burp Suite, OWASP ZAP, Figma</li>
+              </ul>
+            </div>
+          </div>
+        `;
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "flex flex-wrap gap-3 pt-2";
+        const printBtn = document.createElement("button");
+        printBtn.type = "button";
+        printBtn.className = "btn-sakuga px-5 py-2.5 rounded-xl bg-sakuga-gold text-black font-display font-extrabold text-xs cursor-pointer";
+        printBtn.textContent = "Cetak / Simpan sebagai PDF";
+        printBtn.addEventListener("click", () => window.print());
+
+        const localPdf = document.createElement("a");
+        localPdf.href = sanitizeUrl(p.cvUrl);
+        localPdf.target = "_blank";
+        localPdf.rel = "noopener noreferrer";
+        localPdf.className = "btn-sakuga px-5 py-2.5 rounded-xl bg-sakuga-cyan text-black font-display font-extrabold text-xs";
+        localPdf.textContent = "Buka File CV Lokal (assets/cv/) ↗";
+
+        btnRow.append(printBtn, localPdf);
+        modalBody.append(sheet, btnRow);
+      });
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE FRONTEND-ONLY HACKER TERMINAL (SAFE textContent RENDER)
+       ========================================================================= */
+    function initTerminal() {
+      const output = document.getElementById("terminal-output");
+      const form = document.getElementById("terminal-form");
+      const input = document.getElementById("terminal-input");
+      if (!output || !form || !input) return;
+
+      function printLine(text, colorClass = "text-slate-300") {
+        const line = document.createElement("div");
+        line.className = `${colorClass} whitespace-pre-wrap break-words`;
+        line.textContent = text;
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+      }
+
+      printLine("GideonSec Interactive Shell v2.6 — Universitas Samudera", "text-sakuga-cyan font-bold");
+      printLine("Ketik 'help' untuk daftar perintah atau klik tombol cepat di atas.", "text-slate-400");
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        if (!cmd) return;
+        printLine(`gideon@unsam:~$ ${rawCmd}`, "text-sakuga-gold font-bold");
+
+        const p = PORTFOLIO_DATA.profile;
+        switch (cmd) {
+          case "help":
+            printLine("Perintah tersedia: help, whoami, about, skills, projects, achievements, halloffame, certificates, writeups, contact, clear, sakuga, bankai", "text-emerald-300");
+            break;
+          case "whoami":
+            printLine("gideon@unsam-sec [Universitas Samudera — Independent Security Researcher, Bug Hunter, CTF Player]", "text-sakuga-cyan");
+            break;
+          case "about":
+            printLine(`Nama      : ${p.fullName}`);
+            printLine(`Kampus    : ${p.university} (${p.program})`, "text-sakuga-gold");
+            printLine(`Domisili  : ${p.location}`);
+            printLine(`Fokus     : Bug Hunting, CTF, UI/UX Prototyping, Vibe Coding & Intelligent Systems`);
+            break;
+          case "skills":
+            printLine(PORTFOLIO_DATA.skills.map((s) => `[${s.name}]`).join(" "), "text-sakuga-purple");
+            break;
+          case "projects":
+            PORTFOLIO_DATA.projects.forEach((pr, i) => {
+              printLine(`${i + 1}. ${pr.title} [${pr.category} | ${pr.devMethod}] -> ${pr.demoUrl}`);
+            });
+            break;
+          case "achievements":
+          case "halloffame":
+            PORTFOLIO_DATA.hallOfFame.forEach((h) => {
+              printLine(`★ [${h.year}] ${h.orgName} — ${h.appreciationType} (${h.hofUrl})`, "text-sakuga-gold");
+            });
+            break;
+          case "certificates":
+            PORTFOLIO_DATA.certificates.forEach((c) => {
+              printLine(`• [${c.group.toUpperCase()}] ${c.title} — ${c.issuer}`);
+            });
+            break;
+          case "writeups":
+            if (!PORTFOLIO_DATA.writeups.length) printLine("Belum ada CTF write-up. Dokumentasi akan diperbarui.", "text-slate-400");
+            PORTFOLIO_DATA.writeups.forEach((w) => {
+              printLine(`# [${w.category}] ${w.title} (${w.points} pts)`, "text-sakuga-crimson");
+            });
+            break;
+          case "contact":
+            printLine(`Email  : ${p.email}`, "text-sakuga-cyan");
+            printLine(`Kampus : ${p.university}`);
+            break;
+          case "clear":
+            output.innerHTML = "";
+            break;
+          case "sakuga":
+          case "bankai":
+            printLine("⚡ ANIME TRANSFORMATION OVERDRIVE! BREAKING LIMITS! ⚡", "text-sakuga-crimson font-bold");
+            sakugaEngine.trigger(window.innerWidth / 2, window.innerHeight / 2, "yutapon", true);
+            sakugaEngine.trigger(window.innerWidth * 0.35, window.innerHeight * 0.45, "raikiri", true);
+            sakugaEngine.trigger(window.innerWidth * 0.65, window.innerHeight * 0.45, "starburst", true);
+            break;
+          default:
+            printLine(`Command tidak ditemukan: '${cmd}'. Ketik 'help' untuk bantuan.`, "text-rose-400");
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        executeCommand(input.value);
+        input.value = "";
+      });
+
+      document.querySelectorAll(".term-quick-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("data-cmd") || "help";
+          executeCommand(cmd);
+        });
+      });
+    }
+
+    /* =========================================================================
+       8. EVENT BINDINGS & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      initLoader();
+      initScrollSpy();
+      initTypingRoles();
+      renderProfileAndAbout();
+      updateStatistics();
+      renderHallOfFame();
+      renderCertificates();
+      renderProjects();
+      renderWriteups();
+      renderSkills();
+      initTerminal();
+
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileDrawer = document.getElementById("mobile-nav-drawer");
+      mobileMenuBtn?.addEventListener("click", () => {
+        mobileDrawer?.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => mobileDrawer?.classList.add("hidden"));
+      });
+
+      // Avatar Mode Switcher (Profile Photo / Anime Card)
+      const frameBtn = document.getElementById("avatar-frame-toggle");
+      frameBtn?.addEventListener("click", () => {
+        const order = ["photo", "card"];
+        state.avatarMode = order[(order.indexOf(state.avatarMode) + 1) % order.length];
+        frameBtn.textContent = `MODE: ${state.avatarMode.toUpperCase()}`;
+        renderProfileAndAbout();
+        const descMap = {
+          card: "Mode Ilustrasi Karakter Anime Almamater UNSAM",
+          photo: "Mode Foto Profil Asli"
+        };
+        showToast(descMap[state.avatarMode], "cyan");
+      });
+
+      // Language Switcher (ID / EN)
+      const langBtn = document.getElementById("lang-toggle-btn");
+      langBtn?.addEventListener("click", () => {
+        state.lang = state.lang === "id" ? "en" : "id";
+        langBtn.textContent = state.lang.toUpperCase();
+        renderProfileAndAbout();
+        showToast(state.lang === "id" ? "Bahasa diubah ke Indonesia" : "Language switched to English", "cyan");
+      });
+
+      // SFX Audio Toggle (Default OFF)
+      const sfxBtn = document.getElementById("sfx-toggle-btn");
+      sfxBtn?.addEventListener("click", () => {
+        audioSynth.enabled = !audioSynth.enabled;
+        sfxBtn.textContent = audioSynth.enabled ? "SFX: ON" : "SFX: OFF";
+        sfxBtn.classList.toggle("text-sakuga-gold", audioSynth.enabled);
+        sfxBtn.classList.toggle("text-slate-400", !audioSynth.enabled);
+        showToast(audioSynth.enabled ? "Sound Effects aktif" : "Sound Effects nonaktif", "gold");
+      });
+
+      // Animation Toggle (Reduced Motion Support)
+      const motionBtn = document.getElementById("motion-toggle-btn");
+      motionBtn?.addEventListener("click", () => {
+        state.animationsEnabled = !state.animationsEnabled;
+        sakugaEngine.enabled = state.animationsEnabled;
+        document.body.classList.toggle("reduce-motion", !state.animationsEnabled);
+        motionBtn.textContent = state.animationsEnabled ? "FX: ON" : "FX: OFF";
+        showToast(state.animationsEnabled ? "Sakuga VFX diaktifkan" : "Mode hemat animasi aktif", "cyan");
+      });
+
+      // Floating VFX Mode HUD Selector
+      const vfxSelect = document.getElementById("vfx-mode-select");
+      vfxSelect?.addEventListener("change", () => {
+        sakugaEngine.forcedMode = vfxSelect.value;
+        showToast(`Sakuga Click Mode: ${vfxSelect.value.toUpperCase()}`, "crimson");
+      });
+
+      // Certificate Tabs & Filters
+      document.querySelectorAll(".cert-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeCertGroup = btn.getAttribute("data-cert-tab") || "appreciation";
+          document.querySelectorAll(".cert-tab-btn").forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle("bg-sakuga-cyan", isActive);
+            b.classList.toggle("text-black", isActive);
+            b.classList.toggle("bg-sakuga-panel", !isActive);
+            b.classList.toggle("text-slate-200", !isActive);
+          });
+          renderCertificates();
+        });
+      });
+      document.getElementById("cert-search-input")?.addEventListener("input", renderCertificates);
+      document.getElementById("cert-subcat-select")?.addEventListener("change", renderCertificates);
+
+      // Project Method Filter (Mandiri vs Vibe Coding)
+      const methodFilter = document.getElementById("project-method-filter");
+      methodFilter?.addEventListener("change", () => {
+        state.activeProjectMethod = methodFilter.value;
+        renderProjects();
+      });
+
+      // Write-up Search & Sort
+      document.getElementById("wu-search-input")?.addEventListener("input", renderWriteups);
+      document.getElementById("wu-sort-select")?.addEventListener("change", renderWriteups);
+
+      // Copy Email & CV Preview Actions
+      document.getElementById("copy-email-btn")?.addEventListener("click", () => {
+        safeCopyText(PORTFOLIO_DATA.profile.email);
+        showToast(`Email disalin: ${PORTFOLIO_DATA.profile.email}`, "cyan");
+      });
+
+      document.getElementById("download-cv-hero-btn")?.addEventListener("click", openCvPreviewModal);
+      document.getElementById("download-cv-contact-btn")?.addEventListener("click", openCvPreviewModal);
+    });
+  </script>
+</body>
+</html>
